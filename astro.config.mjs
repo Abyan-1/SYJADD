@@ -17,7 +17,8 @@ export default defineConfig({
   }),
   integrations: [
     tailwind({ applyBaseStyles: false }),
-    sitemap({ filter: (page) => !page.includes('/admin') }),
+    // /admin is the CMS and /thank-you is noindex: keep both out of the sitemap.
+    sitemap({ filter: (page) => !/\/(admin|thank-you)(\/|$)/.test(page) }),
   ],
   build: { format: 'directory' },
   // Astro's built-in origin check compares the browser's Origin with the URL
