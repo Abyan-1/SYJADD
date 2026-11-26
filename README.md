@@ -4,7 +4,7 @@
 
 Source code for the official website of **SYJADD**, a nonprofit organization from Togo working in **health and clean water**, with a focus on **emergency relief** and **water, sanitation & hygiene (WASH)**.
 
-🌐 Live site: **https://syhadd.com/**
+🌐 Live site: **https://syjadd.com/**
 
 ---
 
@@ -38,7 +38,7 @@ Source code for the official website of **SYJADD**, a nonprofit organization fro
 | **Address** | Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo |
 | **Focus** | Health and clean water |
 | **Areas of work** | Emergency relief · Clean water · Sanitation & hygiene (WASH) · Community health |
-| **Website** | https://syhadd.com/ |
+| **Website** | https://syjadd.com/ |
 
 Primary language: **English**. French (`/fr/`) is planned for phase 2.
 
@@ -50,7 +50,7 @@ The PRD (`PRD — Website SYJADD (syjadd.org).pdf`) is kept as the original refe
 
 | Area | PRD | Now |
 | --- | --- | --- |
-| Domain | `syjadd.org` at Spaceship | **`syhadd.com` bought at Hostinger** |
+| Domain | `syjadd.org` at Spaceship | **`syjadd.com` bought at Hostinger** |
 | Email | Spacemail | **`info@syjadd.com`** (set in `src/data/settings.json`) |
 | DNS | Moved to Cloudflare | **Stays at Hostinger**. Only 2 records are added for Vercel; Vercel nameservers are **not** used |
 | Hosting | Cloudflare Pages | **Vercel** (auto-deploy from GitHub, automatic HTTPS) |
@@ -73,7 +73,7 @@ Not changed: sitemap, page content, design system, accessibility and performance
 | Hosting | **Vercel** | Static pages on the CDN + serverless functions for `/api/*` |
 | Database | **Supabase** (PostgreSQL) | Contact, volunteer, partner, newsletter and donation pledges |
 | CMS | [Decap CMS](https://decapcms.org/) at `/admin` | Content is Markdown/JSON in this repo |
-| Domain & DNS | **Hostinger** | `syhadd.com` |
+| Domain & DNS | **Hostinger** | `syjadd.com` |
 | Donations | Hosted checkout (Donorbox / Stripe Payment Link) + bank transfer + mobile money | Card data never touches this site |
 | Maps | Leaflet + OpenStreetMap | `/where-we-work` |
 | Analytics | Vercel Web Analytics | Enable in Vercel → Analytics |
@@ -83,7 +83,7 @@ Not changed: sitemap, page content, design system, accessibility and performance
 ## Sitemap
 
 ```
-https://syhadd.com/
+https://syjadd.com/
 ├── /                              Home
 ├── /about                         Mission, vision, values, story, partners, transparency
 ├── /programs
@@ -128,7 +128,7 @@ npm run dev          # http://localhost:4321
 
 | Variable | Secret? | What it is |
 | --- | --- | --- |
-| `PUBLIC_SITE_URL` | No | `https://syhadd.com`. The only place the domain is set |
+| `PUBLIC_SITE_URL` | No | `https://syjadd.com`. The only place the domain is set |
 | `SUPABASE_URL` | No | Supabase → Project Settings → API → Project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | **YES** | Supabase → Project Settings → API → `service_role` key |
 | `PUBLIC_DONATION_URL` | No | Donorbox / Stripe Payment Link checkout URL (leave empty until ready) |
@@ -201,7 +201,7 @@ Variables starting with `PUBLIC_` are visible in the browser and must never hold
 
 ## Content management (Decap CMS)
 
-Staff edit the site at **https://syhadd.com/admin**:
+Staff edit the site at **https://syjadd.com/admin**:
 
 - **News**: add emergency updates (target: within 48 hours) and stories
 - **Programs**: edit text, numbers and gallery
@@ -211,7 +211,7 @@ Staff edit the site at **https://syhadd.com/admin**:
 
 Each save is a commit to GitHub and Vercel redeploys in about a minute.
 
-**One-time setup:** GitHub → Settings → Developer settings → **OAuth Apps → New**. Homepage URL `https://syhadd.com`, callback URL `https://syhadd.com/api/oauth/callback`. Put the Client ID and secret in Vercel env vars, and set `PUBLIC_CMS_REPO`. Staff need write access to the GitHub repo.
+**One-time setup:** GitHub → Settings → Developer settings → **OAuth Apps → New**. Homepage URL `https://syjadd.com`, callback URL `https://syjadd.com/api/oauth/callback`. Put the Client ID and secret in Vercel env vars, and set `PUBLIC_CMS_REPO`. Staff need write access to the GitHub repo.
 
 ---
 
@@ -228,9 +228,9 @@ Each save is a commit to GitHub and Vercel redeploys in about a minute.
 
 ## Domain setup (Hostinger → Vercel)
 
-`syhadd.com` stays at Hostinger, and its **nameservers stay at Hostinger**. We do **not** switch to Vercel nameservers. You only add two DNS records, so any Hostinger email you set up later keeps working.
+`syjadd.com` stays at Hostinger, and its **nameservers stay at Hostinger**. We do **not** switch to Vercel nameservers. You only add two DNS records, so any Hostinger email you set up later keeps working.
 
-1. **Vercel → Project → Settings → Domains**: add `syhadd.com`, then add `www.syhadd.com` and set it to **redirect to `syhadd.com`** (301).
+1. **Vercel → Project → Settings → Domains**: add `syjadd.com`, then add `www.syjadd.com` and set it to **redirect to `syjadd.com`** (301).
    Vercel then shows the exact DNS values to use. Copy them from that screen. They are usually:
 
    | Type | Name | Value |
@@ -238,13 +238,13 @@ Each save is a commit to GitHub and Vercel redeploys in about a minute.
    | A | `@` | `76.76.21.21` |
    | CNAME | `www` | `cname.vercel-dns.com` |
 
-2. **Hostinger hPanel → Domains → syhadd.com → DNS / Nameservers → DNS records**:
+2. **Hostinger hPanel → Domains → syjadd.com → DNS / Nameservers → DNS records**:
    - Delete any existing **A** record for `@` and **CNAME** for `www` (they point to the Hostinger parking page).
    - Add the two records above (TTL default).
    - Do **not** touch MX/TXT records if you use Hostinger Email.
 3. Wait until Vercel shows both domains as **Valid** (minutes, up to 24 h). Vercel issues the HTTPS certificate automatically.
-4. Check: `http://syhadd.com`, `https://www.syhadd.com` and `https://syhadd.com/about` all end on `https://syhadd.com/...` with a padlock.
-5. Submit `https://syhadd.com/sitemap-index.xml` to Google Search Console.
+4. Check: `http://syjadd.com`, `https://www.syjadd.com` and `https://syjadd.com/about` all end on `https://syjadd.com/...` with a padlock.
+5. Submit `https://syjadd.com/sitemap-index.xml` to Google Search Console.
 
 **Changing the domain later:** set `PUBLIC_SITE_URL` in Vercel and update `vercel.json` (www redirect) and the emails in `src/data/settings.json`.
 
@@ -330,14 +330,14 @@ UX details: sticky header with Donate always visible, sticky bottom Donate bar o
 | Forms say "Something went wrong" | Supabase env vars missing or wrong | Check `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel, then redeploy |
 | Form error `relation … does not exist` (Vercel logs) | Schema not created | Run `db/schema.sql` in Supabase SQL Editor |
 | Domain "Invalid configuration" in Vercel | DNS not updated yet, or old A record still there | Re-check the 2 records in Hostinger; delete the old parking A record |
-| `/admin` login popup fails | OAuth app callback URL wrong | Must be exactly `https://syhadd.com/api/oauth/callback` |
+| `/admin` login popup fails | OAuth app callback URL wrong | Must be exactly `https://syjadd.com/api/oauth/callback` |
 | Commit blocked "Possible secrets found" | A secret is in a staged file | Move it to `.env` / Vercel env vars |
 
 ---
 
 ## Contact
 
-**SYJADD** · Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo · https://syhadd.com/
+**SYJADD** · Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo · https://syjadd.com/
 
 ## License
 

@@ -7,10 +7,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.syhadd.com"
+          "value": "www.syjadd.com"
         }
       ],
-      "destination": "https://syhadd.com/:path*",
+      "destination": "https://syjadd.com/:path*",
       "permanent": true
     }
   ],

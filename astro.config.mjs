@@ -1,6 +1,6 @@
 // @ts-check
 // The ONE place that sets the domain. Override with PUBLIC_SITE_URL if it changes.
-const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://syhadd.com';
+const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://syjadd.com';
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
