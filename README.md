@@ -36,7 +36,7 @@ Source code for the official website of **SYJADD** (*Synergie des Jeunes Action 
 | **Type** | Nonprofit organization (NGO) |
 | **Country** | Togo |
 | **Address** | Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo |
-| **Registered ID** | 2022/19106 |
+| **Registry ID** | 0137/MATDCL-SG-DLPAP-DOCA |
 | **Focus** | Youth development |
 | **Areas of work** | Education · Health & hygiene · Youth & civic engagement · Environment |
 | **Recent activities** | School supply kits for hundreds of students in rural villages (e.g. Kadjanga, Assima); awareness campaigns on hygiene, sanitation and sustainable development |
@@ -274,7 +274,7 @@ If a secret was ever pushed: **rotate it immediately** (Supabase → API → res
 Placeholders are clearly labelled on the site. Fill these in via `/admin` or `src/data/*.json`:
 
 - [ ] Full name of SYJADD (if an acronym), year founded
-- [x] Registration number in Togo: `2022/19106`
+- [x] Registry ID in Togo: `0137/MATDCL-SG-DLPAP-DOCA`
 - [ ] Phone / WhatsApp, social media links
 - [x] Contact email: `info@syjadd.com`
 - [ ] **Verified impact numbers**, then set `impact.verified` to `true`

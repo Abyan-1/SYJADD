@@ -70,7 +70,7 @@ const programs = [
     <div class="flex flex-col gap-md border-t border-on-deep-canopy/20 pt-lg text-label-sm text-on-deep-canopy/80 md:flex-row md:items-center md:justify-between">
       <p>
         © {year} SYJADD. All rights reserved.
-        {org.registrationNumber && <span class="block md:inline md:before:mx-sm md:before:content-['·']">Registered ID: {org.registrationNumber}</span>}
+        {org.registrationNumber && <span class="block md:inline md:before:mx-sm md:before:content-['·']">Registry ID: {org.registrationNumber}</span>}
       </p>
       <ul class="flex flex-wrap gap-x-lg gap-y-xs">
         {LEGAL_NAV.map((item) => <li><a href={item.href} class="hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
