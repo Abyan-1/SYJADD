@@ -3,8 +3,8 @@ title: School supply kits for hundreds of students in Kadjanga and Assima
 date: 2026-11-27
 category: Education
 excerpt: SYJADD distributed school supply kits to hundreds of students in rural villages, including Kadjanga and Assima.
-image: placeholder:education
-imageAlt: Illustration representing school supplies and education
+image: /images/stock/togo-classroom-welcome.webp
+imageAlt: Pupils standing at their desks in a primary school classroom in Togo (illustrative photo)
 featured: true
 ---
 

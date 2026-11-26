@@ -15,6 +15,7 @@ export const LEGAL_NAV = [
   { href: '/privacy-policy', label: 'Privacy policy' },
   { href: '/terms', label: 'Terms' },
   { href: '/safeguarding-policy', label: 'Safeguarding policy' },
+  { href: '/photo-credits', label: 'Photo credits' },
 ] as const;
 
 /** Accent color per program. */

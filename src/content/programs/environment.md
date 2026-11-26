@@ -3,8 +3,8 @@ title: Environment
 key: environment
 order: 4
 summary: Awareness and action for environmental protection and sustainable development.
-image: placeholder:environment
-imageAlt: Illustration representing environmental protection
+image: /images/stock/togo-shea-seedling.webp
+imageAlt: A young shea tree growing in the Plateaux region of Togo (illustrative photo)
 challenge: Environmental damage affects health, livelihoods and the future of young people. Protecting the environment starts with awareness and everyday action in communities.
 approach:
   - title: Raise awareness

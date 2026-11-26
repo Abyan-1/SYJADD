@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import credits from '../data/photo-credits.json';
+
+type Credit = { author: string; license: string; licenseUrl: string; source: string; title: string; usedFor: string };
+const list = Object.entries(credits as Record<string, Credit>);
+---
+
+<BaseLayout title="Photo credits" description="Credits and licenses for the illustrative photos used on the SYJADD website.">
+  <PageHero title="Photo credits" crumbs={[{ href: '/photo-credits', label: 'Photo credits' }]} />
+  <section class="section">
+    <div class="container-page flex flex-col gap-xl">
+      <p class="max-w-article text-body-lg">
+        Some photos on this website are illustrative images shared by other photographers under open licenses. They do not show SYJADD activities. They will be replaced with
+        SYJADD's own photos, taken with consent.
+      </p>
+      {
+        list.length === 0 ? (
+          <p class="lead">No illustrative photos are in use.</p>
+        ) : (
+          <ul class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3">
+            {list.map(([src, c]) => (
+              <li class="card overflow-hidden">
+                <img src={src} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+                <div class="flex flex-col gap-xs p-md text-body-md">
+                  <p class="font-label text-label-lg text-deep-canopy">{c.usedFor}</p>
+                  <p class="text-stone-gray">
+                    "{c.title}" by {c.author}, <a href={c.licenseUrl} class="link !font-body !font-normal" rel="noopener license">{c.license}</a>.
+                  </p>
+                  <a href={c.source} class="link" rel="noopener">View original on Wikimedia Commons</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

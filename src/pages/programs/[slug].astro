@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
 import { PROGRAM_STYLE, settings } from '../../lib/site';
 import { img } from '../../lib/images';
 
@@ -29,6 +30,7 @@ const amounts = settings.donation.amounts;
   <section class="relative overflow-hidden border-b border-pebble bg-deep-canopy text-on-deep-canopy">
     {d.image && <img src={img(d.image)} alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" fetchpriority="high" />}
     <div class="absolute inset-0 bg-gradient-to-t from-deep-canopy via-deep-canopy/70 to-deep-canopy/30" aria-hidden="true"></div>
+    <PhotoCredit src={d.image} variant="overlay" />
     <div class="container-page relative flex min-h-[360px] flex-col justify-end gap-md py-2xl md:min-h-[440px]">
       <nav aria-label="Breadcrumb" class="text-label-sm text-on-deep-canopy/85">
         <a href="/" class="hover:underline">Home</a> <span aria-hidden="true">/</span>

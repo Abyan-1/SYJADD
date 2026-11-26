@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import Field from '../components/Field.astro';
 import FormFooter from '../components/FormFooter.astro';
 import { settings } from '../lib/site';
@@ -44,7 +45,10 @@ const methods = [
             {settings.organization.registrationNumber && <p class="text-label-sm font-semibold text-deep-canopy">Registry ID: {settings.organization.registrationNumber}</p>}
           </div>
         </aside>
-        <img src={img('placeholder:education')} alt="" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
+        <figure>
+          <img src="/images/stock/togo-classroom-hand-raised.webp" alt="A pupil raises her hand in a Togolese classroom (illustrative photo)" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
+          <PhotoCredit src="/images/stock/togo-classroom-hand-raised.webp" />
+        </figure>
         <ul class="flex flex-col gap-md" aria-label="What your gift can do">
           {
             donation.impactExamples.map((ex) => (

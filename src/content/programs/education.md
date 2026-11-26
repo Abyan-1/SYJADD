@@ -3,8 +3,8 @@ title: Education
 key: education
 order: 1
 summary: School supply kits and support that help children in rural villages stay in school and learn.
-image: placeholder:education
-imageAlt: Illustration representing education
+image: /images/stock/togo-classroom-hand-raised.webp
+imageAlt: A pupil raises her hand in front of the blackboard in a Togolese classroom (illustrative photo)
 challenge: In many rural villages in Togo, families struggle to afford basic school supplies. Without notebooks, pens and bags, children find it harder to attend school and keep up with lessons.
 approach:
   - title: Listen to communities

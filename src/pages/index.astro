@@ -6,6 +6,7 @@ import ImpactStats from '../components/ImpactStats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import TogoMap from '../components/TogoMap.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import { settings, PROGRAM_STYLE } from '../lib/site';
 import { img } from '../lib/images';
 
@@ -66,6 +67,7 @@ const org = settings.organization;
         decoding="async"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sandstone-cream via-sandstone-cream/90 to-sandstone-cream/20 md:bg-gradient-to-r md:from-sandstone-cream md:via-sandstone-cream/90 md:to-sandstone-cream/20" aria-hidden="true"></div>
+      <PhotoCredit src={settings.heroImage} variant="overlay" class="!bottom-14" />
       <svg class="pointer-events-none absolute bottom-0 left-0 h-12 w-full text-sage-mist opacity-60" preserveAspectRatio="none" viewBox="0 0 1440 48" fill="currentColor" aria-hidden="true">
         <path d="M0 48h1440V18c-240 24-480-12-720 6C480 42 240 12 0 28v20z"></path>
       </svg>

@@ -1,0 +1,33 @@
+---
+// Attribution for illustrative stock photos (CC BY / CC BY-SA require it).
+// Renders nothing for SYJADD's own photos or placeholder illustrations.
+import credits from '../data/photo-credits.json';
+
+interface Props {
+  src?: string;
+  /** "overlay" sits on top of a full-bleed image; "caption" goes under it. */
+  variant?: 'overlay' | 'caption';
+  class?: string;
+}
+
+type Credit = { author: string; license: string; licenseUrl: string; source: string; title: string };
+const { src, variant = 'caption', class: cls } = Astro.props;
+const credit = src ? (credits as Record<string, Credit>)[src] : undefined;
+---
+
+{
+  credit && (
+    <p
+      class:list={[
+        'text-[12px] leading-4',
+        variant === 'overlay'
+          ? 'absolute bottom-sm right-sm z-10 max-w-[80%] rounded-sm bg-deep-canopy/75 px-sm py-xs text-right text-on-deep-canopy'
+          : 'mt-xs text-stone-gray',
+        cls,
+      ]}
+    >
+      Illustrative photo, not a SYJADD activity: <a href={credit.source} class="underline" rel="noopener" target="_blank">{credit.author}</a>,{' '}
+      <a href={credit.licenseUrl} class="underline" rel="noopener license" target="_blank">{credit.license}</a>
+    </p>
+  )
+}

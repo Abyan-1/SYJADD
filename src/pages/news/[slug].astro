@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import { formatDate, NEWS_CATEGORY_STYLE } from '../../lib/site';
@@ -63,6 +64,7 @@ const articleLd = {
       d.image && (
         <div class="mx-auto -mb-lg max-w-4xl px-lg pt-2xl md:px-xl">
           <img src={img(d.image)} alt={d.imageAlt} class="aspect-[16/9] w-full rounded-lg object-cover shadow-soft" fetchpriority="high" />
+          <PhotoCredit src={d.image} />
         </div>
       )
     }
