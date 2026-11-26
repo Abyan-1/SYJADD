@@ -51,7 +51,7 @@ The PRD (`PRD — Website SYJADD (syjadd.org).pdf`) is kept as the original refe
 | Area | PRD | Now |
 | --- | --- | --- |
 | Domain | `syjadd.org` at Spaceship | **`syhadd.com` bought at Hostinger** |
-| Email | Spacemail | **`syjadd@gmail.com`** (set in `src/data/settings.json`) |
+| Email | Spacemail | **`info@syjadd.com`** (set in `src/data/settings.json`) |
 | DNS | Moved to Cloudflare | **Stays at Hostinger**. Only 2 records are added for Vercel; Vercel nameservers are **not** used |
 | Hosting | Cloudflare Pages | **Vercel** (auto-deploy from GitHub, automatic HTTPS) |
 | Forms | Formspree + Turnstile | **Own API routes on Vercel** + honeypot and timing spam checks |
@@ -85,7 +85,7 @@ Not changed: sitemap, page content, design system, accessibility and performance
 ```
 https://syhadd.com/
 ├── /                              Home
-├── /about                         Mission, vision, values, story, team, partners, transparency
+├── /about                         Mission, vision, values, story, partners, transparency
 ├── /programs
 │   ├── /programs/emergency-relief
 │   ├── /programs/clean-water
@@ -155,7 +155,7 @@ Variables starting with `PUBLIC_` are visible in the browser and must never hold
 │   ├── content/programs/      The 4 program pages (Markdown)
 │   ├── data/settings.json     Contact info, impact numbers, emergency banner, donation details
 │   ├── data/projects.json     Map pins
-│   ├── data/team.json         Team, partners, timeline
+│   ├── data/team.json         Partners and timeline (About page)
 │   ├── layouts/               BaseLayout (SEO, JSON-LD), LegalLayout
 │   ├── lib/                   db.ts (server only), forms.ts, site.ts, images.ts
 │   ├── pages/                 Routes
@@ -207,7 +207,7 @@ Staff edit the site at **https://syhadd.com/admin**:
 - **Programs**: edit text, numbers and gallery
 - **Site data → Settings**: emergency banner on/off, contact details, impact numbers, bank and mobile money details
 - **Site data → Map projects**: add or edit map pins
-- **Site data → Team**: team, partners, timeline
+- **Site data → Partners & timeline**: partner logos and the "Our story" timeline
 
 Each save is a commit to GitHub and Vercel redeploys in about a minute.
 
@@ -272,10 +272,10 @@ Placeholders are clearly labelled on the site. Fill these in via `/admin` or `sr
 - [ ] Full name of SYJADD (if an acronym), year founded
 - [x] Registration number in Togo: `2022/19106`
 - [ ] Phone / WhatsApp, social media links
-- [x] Contact email: `syjadd@gmail.com`
+- [x] Contact email: `info@syjadd.com`
 - [ ] **Verified impact numbers**, then set `impact.verified` to `true`
 - [ ] Real field photos with consent (replace `placeholder:*`), hero photo, real story/testimony
-- [ ] Team, board, partners and timeline (`src/data/team.json`)
+- [ ] Partners and timeline (`src/data/team.json`)
 - [ ] Real project locations for the map (`src/data/projects.json`)
 - [ ] Bank details and mobile money numbers; card checkout URL (`PUBLIC_DONATION_URL`)
 - [ ] Annual report PDF

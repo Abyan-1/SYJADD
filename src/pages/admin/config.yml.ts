@@ -179,14 +179,10 @@ collections:
               - { label: Status, name: status, widget: select, options: [ongoing, completed] }
 
       - name: team
-        label: Team, partners & timeline
+        label: Partners & timeline
         file: src/data/team.json
         fields:
           - { label: Note, name: _note, widget: hidden, required: false }
-          - label: Team & board
-            name: members
-            widget: list
-            fields: [{ label: Name, name: name, widget: string }, { label: Role, name: role, widget: string }, { label: Photo, name: photo, widget: image, required: false }]
           - label: Partners
             name: partners
             widget: list
