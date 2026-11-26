@@ -19,7 +19,7 @@ const { program, all } = Astro.props;
 const d = program.data;
 const style = PROGRAM_STYLE[d.key];
 const { Content } = await render(program);
-const stepIcons = ['search', 'wrench', 'flask'] as const;
+const stepIcons = ['search', 'users', 'sprout'] as const;
 const others = all.filter((p) => p.id !== program.id).sort((a, b) => a.data.order - b.data.order);
 const amounts = settings.donation.amounts;
 ---
@@ -35,7 +35,7 @@ const amounts = settings.donation.amounts;
         <a href="/programs" class="hover:underline">Programs</a> <span aria-hidden="true">/</span>
         <span aria-current="page">{d.title}</span>
       </nav>
-      <span class:list={['chip self-start', style.bg, d.key === 'health' ? 'text-on-harvest-sun' : 'text-white']}>Program</span>
+      <span class:list={['chip self-start', style.bg, d.key === 'education' ? 'text-on-harvest-sun' : 'text-white']}>Program</span>
       <h1 class="font-display text-display-lg-mobile md:text-display-lg">{d.title}</h1>
       <p class="max-w-2xl text-body-lg text-on-deep-canopy/90">{d.summary}</p>
     </div>

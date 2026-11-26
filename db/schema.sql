@@ -108,7 +108,7 @@ create table if not exists donation_pledges (
   currency       text        not null default 'USD' check (currency in ('USD', 'EUR', 'XOF')),
   frequency      text        not null default 'one-time' check (frequency in ('one-time', 'monthly')),
   method         pledge_method not null,
-  program        text        check (program in ('emergency-relief', 'clean-water', 'sanitation-hygiene', 'community-health')),
+  program        text        constraint donation_pledges_program_check check (program in ('education', 'health-hygiene', 'youth-civic-engagement', 'environment')),
   status         pledge_status not null default 'pending',
   consent_given  boolean     not null check (consent_given = true),
   staff_notes    text,

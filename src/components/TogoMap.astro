@@ -1,16 +1,9 @@
 ---
-// Stylized map of Togo with one pin per region (from the Stitch homepage).
-// Used on the Home page; /where-we-work has the full interactive Leaflet map.
-const pins = [
-  { name: 'Savanes', x: 142, y: 54 },
-  { name: 'Kara', x: 160, y: 126 },
-  { name: 'Centrale', x: 158, y: 202 },
-  { name: 'Plateaux', x: 158, y: 294 },
-  { name: 'Maritime (Lomé)', x: 168, y: 404, hq: true },
-];
+// Stylized map of Togo (from the Stitch design) with the SYJADD office in Lomé.
+// Activity locations are shown on /where-we-work once their coordinates are confirmed.
 ---
 
-<svg viewBox="0 0 320 460" class="h-auto w-full" role="img" aria-label="Map of Togo showing SYJADD activity in the Savanes, Kara, Centrale, Plateaux and Maritime regions, with headquarters in Lomé">
+<svg viewBox="0 0 320 460" class="h-auto w-full" role="img" aria-label="Map of Togo showing the SYJADD office in Lomé">
   <circle cx="160" cy="230" r="145" fill="#CFE0C8" opacity="0.35"></circle>
   <path d="M112 24 L166 20 L182 48 L174 86 L194 118 L188 164 L204 205 L196 258 L206 312 L192 365 L212 406 L186 432 L134 438 L124 410 L134 360 L122 308 L116 252 L126 196 L114 148 L124 102 L106 60 Z" fill="#CFE0C8" stroke="#2F6B4F" stroke-width="2.5" stroke-linejoin="round"></path>
   <g stroke="#2F6B4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" fill="none">
@@ -19,13 +12,16 @@ const pins = [
     <path d="M122 240 Q160 236 198 244"></path>
     <path d="M128 345 Q162 340 198 352"></path>
   </g>
-  {
-    pins.map((p) => (
-      <g transform={`translate(${p.x}, ${p.y})`}>
-        <circle r={p.hq ? 12 : 10} fill={p.hq ? '#A9552A' : '#256D7E'} opacity="0.22" />
-        <circle r={p.hq ? 6.5 : 5.5} fill={p.hq ? '#A9552A' : '#256D7E'} stroke="#FBF8F1" stroke-width="2" />
-        <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight={p.hq ? 700 : 600}>{p.name}</text>
-      </g>
-    ))
-  }
+  <g fill="#1F4A37" font-family="Inter, sans-serif" font-size="11" opacity="0.7">
+    <text x="128" y="60">Savanes</text>
+    <text x="134" y="132">Kara</text>
+    <text x="134" y="208">Centrale</text>
+    <text x="134" y="300">Plateaux</text>
+    <text x="134" y="388">Maritime</text>
+  </g>
+  <g transform="translate(168, 418)">
+    <circle r="14" fill="#A9552A" opacity="0.25"></circle>
+    <circle r="7" fill="#A9552A" stroke="#FBF8F1" stroke-width="2"></circle>
+    <text x="-110" y="5" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="700">SYJADD, Lomé</text>
+  </g>
 </svg>

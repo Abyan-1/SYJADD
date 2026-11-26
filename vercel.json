@@ -23,6 +23,41 @@
       ],
       "destination": "https://syjadd.com/:path+",
       "permanent": true
+    },
+    {
+      "source": "/programs/emergency-relief",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/programs/clean-water",
+      "destination": "/programs/health-hygiene",
+      "permanent": true
+    },
+    {
+      "source": "/programs/sanitation-hygiene",
+      "destination": "/programs/health-hygiene",
+      "permanent": true
+    },
+    {
+      "source": "/programs/community-health",
+      "destination": "/programs/health-hygiene",
+      "permanent": true
+    },
+    {
+      "source": "/news/kara-solar-boreholes",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/news/school-hygiene-clubs",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/news/maritime-flood-response",
+      "destination": "/news",
+      "permanent": true
     }
   ],
   "headers": [

@@ -10,14 +10,14 @@ const values = [
   { icon: 'heart', title: 'Dignity', text: 'We show communities as they are: strong, capable and in charge of their future.' },
   { icon: 'sprout', title: 'Sustainability', text: 'We build systems that keep working long after a project ends.' },
   { icon: 'scale', title: 'Accountability', text: 'We report openly to communities, donors and partners on every franc spent.' },
-  { icon: 'users', title: 'Community ownership', text: 'Local committees decide, manage and maintain what we build together.' },
+  { icon: 'users', title: 'Youth leadership', text: 'Young people plan, lead and take responsibility for our activities.' },
 ] as const;
 
 const reports = settings.reports.filter((r) => r.url);
 ---
 
 <BaseLayout title="About" description="Learn about SYJADD's mission, vision, values, story, team and how we stay transparent and accountable.">
-  <PageHero eyebrow="Who we are" title="About SYJADD" intro="A Togolese nonprofit working with communities for safe water, dignified sanitation and timely help when crises strike." crumbs={[{ href: '/about', label: 'About' }]} />
+  <PageHero eyebrow="Who we are" title="About SYJADD" intro="Synergie des Jeunes Action pour un Développement Durable: a registered Togolese nonprofit led by and for young people." crumbs={[{ href: '/about', label: 'About' }]} />
 
   <!-- Mission & vision -->
   <section class="section">
@@ -25,12 +25,12 @@ const reports = settings.reports.filter((r) => r.url);
       <article class="card flex flex-col gap-md p-xl md:p-2xl">
         <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist text-forest-green"><Icon name="compass" /></div>
         <h2 class="h3">Our mission</h2>
-        <p class="text-body-lg">To deliver emergency relief, safe water, sanitation and community health services to families across Togo, working hand in hand with local communities.</p>
+        <p class="text-body-lg">To promote youth development through education, health awareness, civic engagement and environmental protection.</p>
       </article>
       <article class="card flex flex-col gap-md p-xl md:p-2xl">
         <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist text-lagoon-teal"><Icon name="drop" /></div>
         <h2 class="h3">Our vision</h2>
-        <p class="text-body-lg">A Togo where every family has reliable clean water, safe sanitation and the support they need to recover from emergencies.</p>
+        <p class="text-body-lg">A Togo where young people are educated, healthy and engaged, leading the sustainable development of their communities.</p>
       </article>
     </div>
   </section>
@@ -58,7 +58,7 @@ const reports = settings.reports.filter((r) => r.url);
     <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
       <div class="flex flex-col gap-md lg:col-span-4">
         <h2 class="h2">Our story</h2>
-        <p class="lead">Rooted in Lomé, growing with communities across all five regions of Togo.</p>
+        <p class="lead">Founded by young people in Lomé, growing with communities across Togo.</p>
       </div>
       <ol class="relative flex flex-col gap-xl border-l-2 border-sage-mist pl-xl lg:col-span-8">
         {

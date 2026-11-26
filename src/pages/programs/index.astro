@@ -10,21 +10,21 @@ import { img } from '../../lib/images';
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 
 const modes = {
-  emergency: {
-    title: 'Emergency response',
-    text: 'When floods or outbreaks strike, we move within 24–48 hours: safe drinking water, purification tablets, hygiene kits and basic health support, coordinated with local authorities.',
-    points: ['Rapid needs assessment with village leaders', 'Water trucking and purification', 'Hygiene kits and disease prevention', 'Public update within 48 hours'],
+  direct: {
+    title: 'Direct support',
+    text: 'Practical help that makes a difference right away for students and families in rural communities.',
+    points: ['School supply kits for students', 'Community workshops on hygiene and sanitation', 'Handwashing and personal hygiene sessions'],
   },
   longterm: {
-    title: 'Long-term solutions',
-    text: 'After the emergency, we stay. Boreholes, latrines and trained local committees make sure families keep safe water and good health for years.',
-    points: ['Boreholes and pump repair networks', 'School and community latrines', 'Water committees and local technicians', 'Regular water quality testing'],
+    title: 'Long-term change',
+    text: 'Building knowledge, habits and young leaders so that communities keep moving toward sustainable development.',
+    points: ['Young people leading community activities', 'Awareness of sustainable development and the environment', 'Civic engagement and responsibility'],
   },
 };
 ---
 
-<BaseLayout title="Programs" description="SYJADD's four programs: emergency relief, clean water, sanitation & hygiene and community health across Togo.">
-  <PageHero eyebrow="Our work" title="Programs" intro="Four connected programs that protect health today and build resilience for tomorrow." crumbs={[{ href: '/programs', label: 'Programs' }]} />
+<BaseLayout title="Programs" description="SYJADD's four programs in Togo: education, health & hygiene, youth & civic engagement, and environment.">
+  <PageHero eyebrow="Our work" title="Programs" intro="Four connected areas of work that help young people and their communities grow and thrive." crumbs={[{ href: '/programs', label: 'Programs' }]} />
 
   <section class="section">
     <div class="container-page grid grid-cols-1 gap-lg md:grid-cols-2">
@@ -40,10 +40,12 @@ const modes = {
               <div class="flex flex-1 flex-col gap-md p-xl">
                 <h2 class="h3 md:text-headline-md">{p.data.title}</h2>
                 <p class="text-body-md text-stone-gray">{p.data.summary}</p>
-                <p class="flex items-baseline gap-sm">
-                  <span class:list={['font-display text-headline-md tabular-nums', p.data.key === 'health' ? 'text-deep-canopy' : style.text]}>{p.data.keyStat.value}</span>
-                  <span class="text-label-sm text-stone-gray">{p.data.keyStat.label}</span>
-                </p>
+                {p.data.keyStat && (
+                  <p class="flex items-baseline gap-sm">
+                    <span class:list={['font-display text-headline-md tabular-nums', style.text]}>{p.data.keyStat.value}</span>
+                    <span class="text-label-sm text-stone-gray">{p.data.keyStat.label}</span>
+                  </p>
+                )}
                 <a href={`/programs/${p.id}`} class="btn-secondary mt-auto self-start after:absolute after:inset-0">
                   Explore program <Icon name="arrow" class="h-4 w-4" />
                 </a>
@@ -55,14 +57,14 @@ const modes = {
     </div>
   </section>
 
-  <!-- Emergency vs long-term toggle (PRD §4, harvestnaturefarm pattern) -->
+  <!-- Direct support vs long-term change toggle (PRD §4, harvestnaturefarm pattern) -->
   <section class="section border-y border-pebble bg-sage-mist">
     <div class="container-page flex flex-col gap-xl">
       <div class="flex max-w-2xl flex-col gap-md">
-        <h2 class="h2">From first response to lasting change</h2>
+        <h2 class="h2">From direct support to lasting change</h2>
         <p class="text-body-lg text-deep-canopy/90">Our work moves between two modes. Choose one to see how it works.</p>
       </div>
-      <div role="tablist" aria-label="Type of response" class="inline-flex w-full max-w-md rounded-full border border-forest-green/30 bg-linen p-xs sm:w-auto">
+      <div role="tablist" aria-label="Type of work" class="inline-flex w-full max-w-md rounded-full border border-forest-green/30 bg-linen p-xs sm:w-auto">
         {
           Object.entries(modes).map(([key, m], i) => (
             <button

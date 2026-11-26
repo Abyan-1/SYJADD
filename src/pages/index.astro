@@ -6,46 +6,61 @@ import ImpactStats from '../components/ImpactStats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import TogoMap from '../components/TogoMap.astro';
-import { settings } from '../lib/site';
+import { settings, PROGRAM_STYLE } from '../lib/site';
 import { img } from '../lib/images';
 
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const news = (await getCollection('news', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-// "What we do" — SYJADD's current activities in Togo (water and sanitation).
-const activities = [
-  { icon: 'drop', color: 'text-lagoon-teal', title: 'Handwashing', text: 'Showing families and children when and how to wash hands with soap, one of the simplest ways to prevent disease.' },
-  { icon: 'shield', color: 'text-forest-green', title: 'Personal hygiene', text: 'Sharing practical habits for personal and household hygiene that keep everyone in the family healthy.' },
-  { icon: 'users', color: 'text-terracotta-clay', title: 'Community workshops', text: 'Hands-on workshops held in the community, where neighbors learn together and pass the knowledge on.' },
+const programIcon = { education: 'book', health: 'drop', civic: 'users', environment: 'sprout' } as const;
+
+// Documented field activities (keep in sync with real SYJADD work).
+const recent = [
+  {
+    icon: 'book',
+    color: 'text-deep-canopy bg-harvest-sun/30',
+    title: 'School supply kits',
+    text: 'School supply kits distributed to hundreds of students in rural villages such as Kadjanga and Assima.',
+    href: '/programs/education',
+  },
+  {
+    icon: 'drop',
+    color: 'text-lagoon-teal bg-sage-mist',
+    title: 'Community awareness campaigns',
+    text: 'Campaigns and workshops on hygiene, sanitation and sustainable development, including handwashing and personal hygiene.',
+    href: '/programs/health-hygiene',
+  },
 ] as const;
 
 const steps = [
-  { title: 'Assess', text: 'Listen to village leaders, test water sources and map urgent family needs together.' },
-  { title: 'Respond', text: 'Deliver safe drinking water, purification supplies and hygiene kits during emergencies.' },
-  { title: 'Build', text: 'Install boreholes, community taps and school sanitation blocks with local crews.' },
-  { title: 'Sustain', text: 'Train local water committees and technicians so every system keeps working.' },
+  { title: 'Listen', text: 'We start by listening to communities, schools and local leaders to understand real needs.' },
+  { title: 'Mobilize youth', text: 'Young volunteers come together to plan and lead the response.' },
+  { title: 'Act together', text: 'We deliver support and run awareness activities side by side with the community.' },
+  { title: 'Follow up', text: 'We stay in touch so that new knowledge and habits last.' },
 ];
 
 const involve = [
-  { icon: 'heart', title: 'Donate', text: 'Your support goes to people in need: hygiene workshops, clean water and help in emergencies. SYJADD is a nonprofit, so no gift is kept as profit.', href: '/donate', cta: 'Donate now', primary: true },
-  { icon: 'users', title: 'Volunteer', text: 'Join our community health educators, water engineers and relief coordinators.', href: '/get-involved/volunteer', cta: 'Apply to volunteer' },
-  { icon: 'handshake', title: 'Partner with us', text: 'Donors, NGOs and companies can join us on lasting water and sanitation projects.', href: '/get-involved/partner', cta: 'Start a partnership' },
+  { icon: 'heart', title: 'Donate', text: 'Your support goes to people in need: school supplies for students and awareness activities in communities. SYJADD is a nonprofit, so no gift is kept as profit.', href: '/donate', cta: 'Donate now', primary: true },
+  { icon: 'users', title: 'Volunteer', text: 'Join young people working for education, health and the environment in their communities.', href: '/get-involved/volunteer', cta: 'Apply to volunteer' },
+  { icon: 'handshake', title: 'Partner with us', text: 'Donors, NGOs and companies can join us on lasting education, health and environmental projects.', href: '/get-involved/partner', cta: 'Start a partnership' },
 ] as const;
 
 const story = settings.story;
+const org = settings.organization;
 ---
 
 <BaseLayout
   title="Home"
-  description="SYJADD is a Togolese nonprofit delivering emergency relief, safe water and sanitation to communities across Togo. Donate, volunteer or partner with us."
+  description="SYJADD (Synergie des Jeunes Action pour un Développement Durable) is a registered Togolese nonprofit promoting youth development through education, health awareness, civic engagement and environmental protection."
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-sandstone-cream">
-    <div class="relative flex min-h-[520px] items-end md:items-center lg:min-h-[620px]">
+    <div class="relative flex min-h-[520px] items-end md:items-center lg:min-h-[600px]">
       <img
         src={img(settings.heroImage)}
-        alt="Community members collecting clean water together at a village well in Togo"
+        alt=""
         class="absolute inset-0 h-full w-full object-cover object-center"
         fetchpriority="high"
         decoding="async"
@@ -56,9 +71,10 @@ const story = settings.story;
       </svg>
       <div class="container-page relative z-10 py-3xl">
         <div class="flex max-w-2xl flex-col gap-lg">
-          <h1 class="h1">Clean water. Healthy lives. Help when it matters most.</h1>
+          <p class="eyebrow">{org.fullName}</p>
+          <h1 class="h1">Empowering young people for healthier, sustainable communities.</h1>
           <p class="max-w-prose text-body-lg text-charcoal-bark">
-            SYJADD is a Togolese nonprofit delivering emergency relief, safe water and sanitation to communities across Togo.
+            SYJADD is a registered Togolese nonprofit promoting youth development through education, health awareness, civic engagement and environmental protection.
           </p>
           <div class="flex flex-wrap items-center gap-md pt-sm">
             <a href="/donate" class="btn-primary">Donate now</a>
@@ -78,43 +94,68 @@ const story = settings.story;
     </svg>
     <div class="container-page relative flex flex-col gap-2xl">
       <div class="grid grid-cols-1 gap-xl lg:grid-cols-12 lg:items-end">
-        <div class="flex flex-col gap-md lg:col-span-7">
+        <div class="flex flex-col gap-md lg:col-span-6">
           <p class="eyebrow flex items-center gap-xs"><Icon name="pin" class="h-4 w-4" /> Togo</p>
           <h2 class="h2">What we do</h2>
-          <h3 class="flex items-center gap-sm font-headline text-headline-sm text-lagoon-teal md:text-headline-md">
-            <Icon name="drop" class="h-7 w-7" /> Water and sanitation
-          </h3>
         </div>
-        <p class="text-body-lg lg:col-span-5">
-          SYJADD runs activities that raise awareness of good hygiene practice, notably handwashing and personal hygiene, through community workshops.
+        <p class="text-body-lg lg:col-span-6">
+          Our mission is to promote youth development through education, health awareness, civic engagement and environmental protection.
         </p>
       </div>
-      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-4">
         {
-          activities.map((a) => (
-            <article class="card flex h-full flex-col gap-md p-xl">
-              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', a.color]}>
-                <Icon name={a.icon} />
+          programs.map((p) => (
+            <article class="card card-hover relative flex h-full flex-col gap-md p-lg">
+              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', PROGRAM_STYLE[p.data.key].text]}>
+                <Icon name={programIcon[p.data.key]} />
               </div>
-              <h4 class="h3">{a.title}</h4>
-              <p class="text-body-md text-stone-gray">{a.text}</p>
+              <h3 class="h3">{p.data.title}</h3>
+              <p class="text-body-md text-stone-gray">{p.data.summary}</p>
+              <a href={`/programs/${p.id}`} class="link mt-auto inline-flex items-center gap-xs pt-sm after:absolute after:inset-0">
+                Learn more <span class="sr-only">about {p.data.title}</span>
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
             </article>
           ))
         }
       </div>
-      <div class="flex flex-wrap gap-md">
-        <a href="/programs/sanitation-hygiene" class="btn-secondary">Learn more about water and sanitation <Icon name="arrow" class="h-4 w-4" /></a>
-        <a href="/programs" class="link inline-flex items-center gap-xs self-center">See all programs <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+  </section>
+
+  <!-- Recent field activities -->
+  <section class="section border-y border-pebble bg-sage-mist">
+    <div class="container-page flex flex-col gap-2xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">In the field</h2>
+        <p class="text-body-lg text-deep-canopy/90">Recent activities led by SYJADD and its young volunteers.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-lg md:grid-cols-2">
+        {
+          recent.map((r) => (
+            <article class="card card-hover relative flex h-full gap-md p-xl">
+              <div class:list={['flex h-14 w-14 shrink-0 items-center justify-center rounded-full', r.color]}>
+                <Icon name={r.icon} class="h-7 w-7" />
+              </div>
+              <div class="flex flex-col gap-sm">
+                <h3 class="h3">{r.title}</h3>
+                <p class="text-body-md text-stone-gray">{r.text}</p>
+                <a href={r.href} class="link mt-xs inline-flex items-center gap-xs after:absolute after:inset-0">
+                  Read more <span class="sr-only">about {r.title}</span><Icon name="arrow" class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- How our response works -->
-  <section class="section border-y border-pebble bg-linen">
+  <!-- How we work -->
+  <section class="section bg-linen">
     <div class="container-page flex flex-col gap-2xl">
       <div class="flex max-w-2xl flex-col gap-md">
-        <h2 class="h2">How our response works</h2>
-        <p class="lead">Every project moves from urgent listening to long-term local stewardship.</p>
+        <h2 class="h2">How we work</h2>
+        <p class="lead">Young people working hand in hand with their communities.</p>
       </div>
       <ol class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-4">
         {
@@ -133,19 +174,17 @@ const story = settings.story;
   </section>
 
   <!-- Where we work -->
-  <section class="section bg-sandstone-cream">
+  <section class="section border-t border-pebble bg-sandstone-cream">
     <div class="container-page grid grid-cols-1 items-center gap-2xl lg:grid-cols-12">
       <div class="flex flex-col gap-lg lg:col-span-6">
         <h2 class="h2">Where we work</h2>
         <p class="text-body-lg">
-          From the dry northern plains of Savanes to coastal communities in Maritime, SYJADD works with local municipalities across all five regions of Togo.
+          SYJADD is based in Lomé and works with communities in Togo, including rural villages such as Kadjanga and Assima.
         </p>
-        <p class="text-body-md text-stone-gray">
-          Regional teams coordinate borehole maintenance, school hygiene clubs and rapid flood response, from Lomé to Dapaong.
-        </p>
+        <p class="text-body-md text-stone-gray">{org.address}</p>
         <div>
           <a href="/where-we-work" class="btn-secondary">
-            <Icon name="compass" class="h-5 w-5" /> Explore the project map
+            <Icon name="compass" class="h-5 w-5" /> See where we work
           </a>
         </div>
       </div>
@@ -157,35 +196,35 @@ const story = settings.story;
     </div>
   </section>
 
-  <!-- Story -->
-  <section aria-labelledby="story-title" class="section border-y border-pebble bg-sage-mist">
-    <h2 id="story-title" class="sr-only">A story from the field</h2>
-    <div class="container-page">
-      <figure class="card grid grid-cols-1 items-stretch overflow-hidden lg:grid-cols-12">
-        <div class="bg-pebble lg:col-span-6">
-          <img src={img(story.image)} alt={story.imageAlt} loading="lazy" decoding="async" class="h-72 w-full object-cover lg:h-full" />
+  <!-- Story (shown only once a real, consented testimony is added) -->
+  {
+    !story.placeholder && story.quote && (
+      <section aria-labelledby="story-title" class="section border-y border-pebble bg-sage-mist">
+        <h2 id="story-title" class="sr-only">A story from the field</h2>
+        <div class="container-page">
+          <figure class="card grid grid-cols-1 items-stretch overflow-hidden lg:grid-cols-12">
+            <div class="bg-pebble lg:col-span-6">
+              <img src={img(story.image)} alt={story.imageAlt} loading="lazy" decoding="async" class="h-72 w-full object-cover lg:h-full" />
+            </div>
+            <div class="flex flex-col justify-center gap-lg p-xl md:p-2xl lg:col-span-6">
+              <blockquote class="font-headline text-headline-sm text-deep-canopy md:text-headline-md">“{story.quote}”</blockquote>
+              <figcaption class="flex flex-col gap-xs border-t border-pebble pt-md">
+                <span class="font-label text-label-lg text-deep-canopy">{story.name}</span>
+                <span class="text-body-md text-stone-gray">{story.role}</span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
-        <div class="flex flex-col justify-center gap-lg p-xl md:p-2xl lg:col-span-6">
-          <svg class="h-10 w-10 text-fresh-leaf" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-            <path d="M10 8C6.5 10.5 4 14.5 4 19c0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L10 8zm14 0c-3.5 2.5-6 6.5-6 11 0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L24 8z"></path>
-          </svg>
-          <blockquote class="font-headline text-headline-sm text-deep-canopy md:text-headline-md">“{story.quote}”</blockquote>
-          <figcaption class="flex flex-col gap-xs border-t border-pebble pt-md">
-            <span class="font-label text-label-lg text-deep-canopy">{story.name}</span>
-            <span class="text-body-md text-stone-gray">{story.role}</span>
-            {story.placeholder && <span class="text-label-sm text-stone-gray">Sample story. A real testimony will be shared with consent.</span>}
-          </figcaption>
-        </div>
-      </figure>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
   <!-- Get involved -->
-  <section class="section bg-sandstone-cream">
+  <section class="section border-t border-pebble bg-sandstone-cream">
     <div class="container-page flex flex-col gap-2xl">
       <div class="flex max-w-2xl flex-col gap-md">
         <h2 class="h2">Get involved</h2>
-        <p class="lead">Stand with communities across Togo by funding clean water, sharing your skills or building a lasting partnership.</p>
+        <p class="lead">Stand with young people and communities in Togo by giving, volunteering or building a lasting partnership.</p>
       </div>
       <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
         {
@@ -207,20 +246,24 @@ const story = settings.story;
   </section>
 
   <!-- Latest news -->
-  <section class="section border-t border-pebble bg-linen">
-    <div class="container-page flex flex-col gap-2xl">
-      <div class="flex flex-wrap items-end justify-between gap-md">
-        <div class="flex max-w-2xl flex-col gap-md">
-          <h2 class="h2">Latest news</h2>
-          <p class="lead">Stories and field updates from our water, sanitation and emergency teams.</p>
+  {
+    news.length > 0 && (
+      <section class="section border-t border-pebble bg-linen">
+        <div class="container-page flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-md">
+            <div class="flex max-w-2xl flex-col gap-md">
+              <h2 class="h2">Latest news</h2>
+              <p class="lead">Stories and updates from our work in Togo.</p>
+            </div>
+            <a href="/news" class="link inline-flex items-center gap-xs">All news <Icon name="arrow" class="h-4 w-4" /></a>
+          </div>
+          <div class:list={['grid grid-cols-1 gap-lg', news.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
+            {news.map((post) => <NewsCard post={post} />)}
+          </div>
         </div>
-        <a href="/news" class="link inline-flex items-center gap-xs">All news <Icon name="arrow" class="h-4 w-4" /></a>
-      </div>
-      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
-        {news.map((post) => <NewsCard post={post} />)}
-      </div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
   <NewsletterBand />
 </BaseLayout>

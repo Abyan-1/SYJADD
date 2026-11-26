@@ -13,10 +13,10 @@ const hasBank = Boolean(bank.iban || bank.bankName);
 const mobile = donation.mobileMoney.filter((m) => m.number);
 const programs = [
   { value: '', label: 'Where it is needed most' },
-  { value: 'emergency-relief', label: 'Emergency relief' },
-  { value: 'clean-water', label: 'Clean water' },
-  { value: 'sanitation-hygiene', label: 'Sanitation & hygiene' },
-  { value: 'community-health', label: 'Community health' },
+  { value: 'education', label: 'Education' },
+  { value: 'health-hygiene', label: 'Health & hygiene' },
+  { value: 'youth-civic-engagement', label: 'Youth & civic engagement' },
+  { value: 'environment', label: 'Environment' },
 ];
 const methods = [
   { key: 'card', label: 'Card' },
@@ -26,14 +26,14 @@ const methods = [
 ];
 ---
 
-<BaseLayout title="Donate" description="Donate to SYJADD to bring clean water, sanitation and emergency relief to families in Togo. One-time or monthly, by card, PayPal, bank transfer or mobile money." hideDonateBar>
+<BaseLayout title="Donate" description="Donate to SYJADD to support education, health awareness and environmental action for young people and communities in Togo. One-time or monthly, by card, PayPal, bank transfer or mobile money." hideDonateBar>
   <section class="bg-sandstone-cream py-2xl md:py-3xl">
     <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
       <!-- Left: why give -->
       <div class="flex flex-col gap-lg lg:col-span-6">
         <nav aria-label="Breadcrumb" class="text-label-sm text-stone-gray"><a href="/" class="hover:underline">Home</a> / <span aria-current="page">Donate</span></nav>
-        <h1 class="h1">Your gift brings clean water and care to families in Togo</h1>
-        <p class="text-body-lg text-stone-gray">Every donation goes to work in the field: hygiene workshops, clean water and emergency help delivered by local teams.</p>
+        <h1 class="h1">Your gift helps young people and communities in Togo thrive</h1>
+        <p class="text-body-lg text-stone-gray">Every donation goes to work in the field: school supplies for students and awareness campaigns on hygiene, sanitation and sustainable development.</p>
         <aside class="flex gap-md rounded-lg border-l-4 border-forest-green bg-sage-mist p-lg" aria-labelledby="nonprofit-note">
           <Icon name="heart" class="mt-0.5 h-6 w-6 shrink-0 text-forest-green" />
           <div class="flex flex-col gap-xs">
@@ -44,7 +44,7 @@ const methods = [
             {settings.organization.registrationNumber && <p class="text-label-sm font-semibold text-deep-canopy">Registered ID: {settings.organization.registrationNumber}</p>}
           </div>
         </aside>
-        <img src={img('placeholder:well')} alt="Community members collecting clean water at a village well" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
+        <img src={img('placeholder:education')} alt="" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
         <ul class="flex flex-col gap-md" aria-label="What your gift can do">
           {
             donation.impactExamples.map((ex) => (

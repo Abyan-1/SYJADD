@@ -2,7 +2,7 @@
 
 > **Clean water. Healthy lives. Help when it matters most.**
 
-Source code for the official website of **SYJADD**, a nonprofit organization from Togo working in **health and clean water**, with a focus on **emergency relief** and **water, sanitation & hygiene (WASH)**.
+Source code for the official website of **SYJADD** (*Synergie des Jeunes Action pour un Développement Durable*), a registered nonprofit organization from Togo promoting **youth development** through **education, health awareness, civic engagement and environmental protection**.
 
 🌐 Live site: **https://syjadd.com/**
 
@@ -32,12 +32,14 @@ Source code for the official website of **SYJADD**, a nonprofit organization fro
 
 | | |
 | --- | --- |
-| **Name** | SYJADD |
+| **Name** | SYJADD — Synergie des Jeunes Action pour un Développement Durable |
 | **Type** | Nonprofit organization (NGO) |
 | **Country** | Togo |
 | **Address** | Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo |
-| **Focus** | Health and clean water |
-| **Areas of work** | Emergency relief · Clean water · Sanitation & hygiene (WASH) · Community health |
+| **Registered ID** | 2022/19106 |
+| **Focus** | Youth development |
+| **Areas of work** | Education · Health & hygiene · Youth & civic engagement · Environment |
+| **Recent activities** | School supply kits for hundreds of students in rural villages (e.g. Kadjanga, Assima); awareness campaigns on hygiene, sanitation and sustainable development |
 | **Website** | https://syjadd.com/ |
 
 Primary language: **English**. French (`/fr/`) is planned for phase 2.
@@ -57,7 +59,8 @@ The PRD (`PRD — Website SYJADD (syjadd.org).pdf`) is kept as the original refe
 | Forms | Formspree + Turnstile | **Own API routes on Vercel** + honeypot and timing spam checks |
 | Database | None in phase 1 | **Supabase (PostgreSQL)** from the start, for form submissions |
 | Analytics | Cloudflare Web Analytics | **Vercel Web Analytics** (cookieless, so no cookie banner needed) |
-| Photos | Google Stitch mock-up photos | Brand-coloured placeholder illustrations until real photos arrive (the Stitch photo links expired) |
+| Photos | Google Stitch mock-up photos | Brand-colored placeholder illustrations until real photos arrive (the Stitch photo links expired) |
+| Focus | Emergency relief, clean water, WASH | **Youth development: education, health & hygiene, civic engagement, environment** (Nov 2026). Old program URLs redirect to the new pages (`vercel.json`) |
 
 Not changed: sitemap, page content, design system, accessibility and performance targets.
 
@@ -87,11 +90,11 @@ https://syjadd.com/
 ├── /                              Home
 ├── /about                         Mission, vision, values, story, partners, transparency
 ├── /programs
-│   ├── /programs/emergency-relief
-│   ├── /programs/clean-water
-│   ├── /programs/sanitation-hygiene
-│   └── /programs/community-health
-├── /where-we-work                 Interactive map with program/region filters
+│   ├── /programs/education
+│   ├── /programs/health-hygiene
+│   ├── /programs/youth-civic-engagement
+│   └── /programs/environment
+├── /where-we-work                 Map (Lomé office + confirmed locations) and activity list
 ├── /get-involved                  Tabs: Volunteer · Partner · Fundraise
 │   ├── /get-involved/volunteer
 │   └── /get-involved/partner
@@ -187,8 +190,9 @@ Variables starting with `PUBLIC_` are visible in the browser and must never hold
 
 1. Create a free project at [supabase.com](https://supabase.com) (region: Europe West is closest to Togo).
 2. **SQL Editor → New query** → paste all of `db/schema.sql` → **Run**.
-3. **Project Settings → API**: copy the Project URL and the `service_role` key into Vercel environment variables (and your local `.env`).
-4. Staff view and update submissions in **Table Editor**. Invite staff under **Project Settings → Team**.
+3. If the database was created before November 2026, also run `db/migrations/002_new_programs.sql` (new program list for donation pledges).
+4. **Project Settings → API**: copy the Project URL and the `service_role` key into Vercel environment variables (and your local `.env`).
+5. Staff view and update submissions in **Table Editor**. Invite staff under **Project Settings → Team**.
 
 ### How it is protected
 

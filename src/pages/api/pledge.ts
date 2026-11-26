@@ -5,7 +5,7 @@ import { FormError, fail, looksLikeSpam, ok, readForm, requireConsent, validate 
 export const prerender = false;
 
 const METHODS = ['bank_transfer', 'mobile_money'] as const;
-const PROGRAMS = ['emergency-relief', 'clean-water', 'sanitation-hygiene', 'community-health'] as const;
+const PROGRAMS = ['education', 'health-hygiene', 'youth-civic-engagement', 'environment'] as const;
 
 /** Short, unambiguous reference the donor writes on their transfer. */
 function makeReference() {

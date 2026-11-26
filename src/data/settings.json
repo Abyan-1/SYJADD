@@ -1,8 +1,8 @@
 {
   "organization": {
     "name": "SYJADD",
-    "tagline": "Clean water. Healthy lives. Help when it matters most.",
-    "mission": "A Togolese nonprofit advancing safe water, dignified sanitation and timely emergency relief across all five regions of Togo.",
+    "tagline": "Empowering young people for healthier, sustainable communities.",
+    "mission": "SYJADD (Synergie des Jeunes Action pour un Développement Durable) is a registered Togolese nonprofit promoting youth development through education, health awareness, civic engagement and environmental protection.",
     "address": "Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo",
     "email": "info@syjadd.com",
     "donationEmail": "info@syjadd.com",
@@ -12,7 +12,8 @@
     "registrationNumber": "2022/19106",
     "foundedYear": "",
     "officeHours": "Monday – Friday, 8:00 – 17:00 (GMT)",
-    "mapQuery": "Boulevard du 13 Janvier, Tokoin, Lomé, Togo"
+    "mapQuery": "Boulevard du 13 Janvier, Tokoin, Lomé, Togo",
+    "fullName": "Synergie des Jeunes Action pour un Développement Durable"
   },
   "social": {
     "facebook": "",
@@ -22,30 +23,13 @@
   },
   "emergencyBanner": {
     "enabled": false,
-    "message": "Flood response in Maritime region: we are delivering safe water and hygiene kits.",
+    "message": "Update from SYJADD: read our latest field news.",
     "linkText": "Read the update",
     "linkUrl": "/news"
   },
   "impact": {
     "verified": false,
-    "stats": [
-      {
-        "value": "148,400+",
-        "label": "People reached"
-      },
-      {
-        "value": "312",
-        "label": "Water points built"
-      },
-      {
-        "value": "46",
-        "label": "Emergency responses"
-      },
-      {
-        "value": "28,900",
-        "label": "Hygiene kits delivered"
-      }
-    ]
+    "stats": []
   },
   "donation": {
     "currency": "USD",
@@ -57,15 +41,15 @@
     "impactExamples": [
       {
         "amount": 25,
-        "text": "provides hygiene kits for two families during an emergency"
+        "text": "helps provide school supplies for students in rural villages"
       },
       {
         "amount": 50,
-        "text": "helps provide clean water to a family for a year"
+        "text": "helps run a community awareness session on hygiene and sanitation"
       },
       {
         "amount": 100,
-        "text": "funds water quality testing for a whole village well"
+        "text": "helps support youth-led environmental and community activities"
       }
     ],
     "bankTransfer": {
@@ -86,14 +70,14 @@
     ]
   },
   "story": {
-    "quote": "Before the solar well opened in our village, my daughters walked an hour before dawn every morning. Today they fill our jars in five minutes and arrive at school rested and on time.",
-    "name": "Afiwa Mensah",
-    "role": "Water Committee Treasurer, Plateaux Region",
-    "image": "placeholder:story",
-    "imageAlt": "Portrait of a woman smiling beside her village's clean water tap in the Plateaux region of Togo",
+    "quote": "",
+    "name": "",
+    "role": "",
+    "image": "placeholder:youth",
+    "imageAlt": "",
     "placeholder": true
   },
-  "heroImage": "placeholder:well",
+  "heroImage": "placeholder:youth",
   "reports": [
     {
       "title": "Annual report 2025",

@@ -1,15 +1,32 @@
 {
-  "_note": "Sample locations for layout only. Replace with real SYJADD projects via /admin → Map projects.",
+  "_note": "Locations of SYJADD activities. Add latitude/longitude to show a pin on the map; without them the activity is listed only.",
   "projects": [
-    { "name": "Community borehole — Dapaong", "program": "water", "region": "Savanes", "latitude": 10.862, "longitude": 0.205, "status": "ongoing" },
-    { "name": "School latrines — Mango", "program": "sanitation", "region": "Savanes", "latitude": 10.359, "longitude": 0.471, "status": "completed" },
-    { "name": "Solar boreholes — Kara villages", "program": "water", "region": "Kara", "latitude": 9.551, "longitude": 1.186, "status": "ongoing" },
-    { "name": "Hygiene clubs — Bassar", "program": "sanitation", "region": "Kara", "latitude": 9.25, "longitude": 0.783, "status": "ongoing" },
-    { "name": "Pump repair network — Sokodé", "program": "water", "region": "Centrale", "latitude": 8.983, "longitude": 1.133, "status": "completed" },
-    { "name": "Health outreach — Atakpamé", "program": "health", "region": "Plateaux", "latitude": 7.527, "longitude": 1.127, "status": "ongoing" },
-    { "name": "Village water committee — Kpalimé", "program": "water", "region": "Plateaux", "latitude": 6.9, "longitude": 0.63, "status": "completed" },
-    { "name": "Flood response — Lomé", "program": "emergency", "region": "Maritime", "latitude": 6.137, "longitude": 1.212, "status": "ongoing" },
-    { "name": "Cholera prevention — Aného", "program": "emergency", "region": "Maritime", "latitude": 6.228, "longitude": 1.592, "status": "completed" },
-    { "name": "Handwashing stations — Tsévié", "program": "sanitation", "region": "Maritime", "latitude": 6.426, "longitude": 1.213, "status": "ongoing" }
+    {
+      "name": "SYJADD office — Lomé",
+      "program": "civic",
+      "region": "Maritime",
+      "latitude": 6.137,
+      "longitude": 1.212,
+      "status": "ongoing",
+      "hq": true
+    },
+    {
+      "name": "School supply kits — Kadjanga",
+      "program": "education",
+      "region": "",
+      "status": "completed"
+    },
+    {
+      "name": "School supply kits — Assima",
+      "program": "education",
+      "region": "",
+      "status": "completed"
+    },
+    {
+      "name": "Hygiene, sanitation and sustainable development awareness campaigns",
+      "program": "health",
+      "region": "",
+      "status": "ongoing"
+    }
   ]
 }

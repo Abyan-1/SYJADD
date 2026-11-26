@@ -32,7 +32,7 @@ collections:
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { label: Category, name: category, widget: select, options: [Emergency, Water, Sanitation, Health, Updates] }
+      - { label: Category, name: category, widget: select, options: [Education, Health, Environment, Youth, Updates] }
       - { label: Short summary, name: excerpt, widget: text, hint: "1–2 sentences shown on cards and in search results" }
       - { label: Photo, name: image, widget: image, required: false }
       - { label: Photo description (alt text), name: imageAlt, widget: string, required: false, hint: "Describe the photo for people who cannot see it" }
@@ -71,7 +71,7 @@ collections:
         widget: list
         required: false
         fields: [{ label: Photo, name: src, widget: image }, { label: Description, name: alt, widget: string }]
-      - { label: Donate line, name: donateLine, widget: string, hint: 'e.g. "$50 helps provide clean water to a family for a year."' }
+      - { label: Donate line, name: donateLine, widget: string, hint: 'e.g. "Your gift helps provide school supplies for students in rural villages."' }
       - { label: Body, name: body, widget: markdown }
 
   - name: data
@@ -172,7 +172,7 @@ collections:
             summary: "{{fields.name}} · {{fields.region}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Program, name: program, widget: select, options: [emergency, water, sanitation, health] }
+              - { label: Program, name: program, widget: select, options: [education, health, civic, environment] }
               - { label: Region, name: region, widget: select, options: [Savanes, Kara, Centrale, Plateaux, Maritime] }
               - { label: Latitude, name: latitude, widget: number, value_type: float, hint: "Right-click the place in Google Maps to copy coordinates" }
               - { label: Longitude, name: longitude, widget: number, value_type: float }

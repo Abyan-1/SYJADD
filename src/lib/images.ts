@@ -4,14 +4,14 @@
 //
 // To use a real photo: upload it in /admin (or put it in public/images/uploads)
 // and replace `placeholder:*` in the content with `/images/uploads/<file>.jpg`.
-const PLACEHOLDERS = ['well', 'story', 'water-test', 'handwashing', 'flood-relief'];
+const PLACEHOLDERS = ['youth', 'education', 'environment', 'handwashing', 'well', 'story'];
 
 /** Turns `placeholder:well` into a local URL; returns any other value unchanged. */
 export function img(src: string | undefined): string | undefined {
   if (!src) return undefined;
   if (src.startsWith('placeholder:')) {
     const key = src.slice('placeholder:'.length);
-    return `/images/placeholders/${PLACEHOLDERS.includes(key) ? key : 'well'}.svg`;
+    return `/images/placeholders/${PLACEHOLDERS.includes(key) ? key : 'youth'}.svg`;
   }
   return src;
 }
