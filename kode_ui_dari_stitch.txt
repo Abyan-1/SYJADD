@@ -1,0 +1,737 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYJADD — Clean Water, Health &amp; Emergency Relief in Togo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sandstone-cream': '#F7F1E3',
+        'linen': '#FBF8F1',
+        'forest-green': '#2F6B4F',
+        'on-forest-green': '#FBF8F1',
+        'deep-canopy': '#1F4A37',
+        'on-deep-canopy': '#FBF8F1',
+        'sage-mist': '#CFE0C8',
+        'on-sage-mist': '#1F4A37',
+        'charcoal-bark': '#2E2F2C',
+        'stone-gray': '#5F5E57',
+        'pebble': '#D9D5CA',
+        'terracotta-clay': '#A9552A',
+        'on-terracotta-clay': '#FBF8F1',
+        'lagoon-teal': '#256D7E',
+        'on-lagoon-teal': '#FBF8F1',
+        'harvest-sun': '#E3AC45',
+        'on-harvest-sun': '#1F4A37',
+        'fresh-leaf': '#7FA65A',
+        'light-surface': '#F7F1E3',
+        'light-on-surface': '#2E2F2C',
+        'light-surface-container': '#FBF8F1',
+        'light-on-surface-variant': '#5F5E57',
+        'light-primary': '#2F6B4F',
+        'light-on-primary': '#FBF8F1',
+        'light-secondary': '#A9552A',
+        'light-on-secondary': '#FBF8F1',
+        'light-outline': '#D9D5CA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['19px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-sandstone-cream text-charcoal-bark font-body antialiased selection:bg-sage-mist selection:text-deep-canopy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 bg-linen border-b border-pebble">
+      <div class="max-w-6xl mx-auto px-lg md:px-xl h-20 flex items-center justify-between gap-md">
+        <!-- SYJADD Logo (Water Drop + Leaf Mark) -->
+        <a href="#top" class="flex items-center gap-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest-green rounded-sm">
+          <span class="w-10 h-10 rounded-full bg-sage-mist flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 3C16 3 7 13.2 7 19.5C7 24.47 11.03 28.5 16 28.5C20.97 28.5 25 24.47 25 19.5C25 13.2 16 3 16 3Z" stroke="#256D7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 24.5C16 19.5 19 15.5 22.5 14C21.5 19 19.5 22.5 16 24.5Z" fill="#7FA65A" stroke="#2F6B4F" stroke-width="1.5" stroke-linejoin="round"></path>
+              <path d="M16 24.5V16.5" stroke="#2F6B4F" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-deep-canopy tracking-tight" data-design-text-token="headline-sm">SYJADD</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="#about" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#programs" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">Programs</a>
+          <a href="#where-we-work" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">Where We Work</a>
+          <a href="#get-involved" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">Get Involved</a>
+          <a href="#news" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">News</a>
+          <a href="#contact" class="font-label text-label-lg text-charcoal-bark hover:text-forest-green transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#get-involved" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-11 rounded-full bg-terracotta-clay text-on-terracotta-clay px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-clay">
+            <span data-design-text-token="label-lg">Donate</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-pebble bg-sandstone-cream text-forest-green hover:bg-sage-mist transition-colors duration-state-change">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden lg:hidden bg-linen border-t border-pebble px-lg py-md">
+        <div class="flex flex-col gap-sm">
+          <a href="#about" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">About</a>
+          <a href="#programs" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">Programs</a>
+          <a href="#where-we-work" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">Where We Work</a>
+          <a href="#get-involved" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">Get Involved</a>
+          <a href="#news" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">News</a>
+          <a href="#contact" class="py-sm font-label text-label-lg text-charcoal-bark hover:text-forest-green" data-design-text-token="label-lg">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section id="about" class="relative overflow-hidden bg-sandstone-cream">
+        <!-- Background Photo with Cream Gradient Overlay -->
+        <div class="relative min-h-[560px] lg:min-h-[640px] flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA46DVSCKQHmCHiyHNQE7eRC0d7VRKRvc8ub4HNwAe2HfyyYEmARGL2bD9fDwmQcf5eNNnon-_BESGYRlYU6WPUFnWlOxAZtS5KeRnxq0bgF91xsUaKlJpEFp61qQjs-lS5Uqlu3an-lwqL6eBesRo-706TZErPGtf1c3hInefyBAL2sUoXtZjdZx7JptCcDstyKG_umaOgln__zwp2qgjbdeHFe_2USSb9z1-F5qjnAAfeOAykNOmSeg" alt="Togolese community members collecting clean water together at a sunlit village well" class="absolute inset-0 w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-sandstone-cream via-sandstone-cream/90 to-sandstone-cream/30" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-sandstone-cream/80 via-transparent to-transparent lg:hidden" aria-hidden="true"></div>
+
+          <!-- Subtle Organic Wave Accent -->
+          <svg class="absolute bottom-0 left-0 w-full h-12 text-sage-mist pointer-events-none opacity-60" preserveAspectRatio="none" viewBox="0 0 1440 48" fill="currentColor" aria-hidden="true">
+            <path d="M0 48h1440V18c-240 24-480-12-720 6C480 42 240 12 0 28v20z"></path>
+          </svg>
+
+          <div class="relative z-10 max-w-6xl mx-auto w-full px-lg md:px-xl py-3xl">
+            <div class="max-w-2xl flex flex-col gap-lg">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-canopy text-balance">Clean water. Healthy lives. Help when it matters most.</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-charcoal-bark max-w-prose text-pretty">SYJADD is a Togolese nonprofit delivering emergency relief, safe water and sanitation to communities across Togo.</p>
+
+              <div class="flex flex-wrap items-center gap-md pt-sm">
+                <!-- COMPONENT: button-primary -->
+                <a href="#get-involved" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-11 rounded-full bg-terracotta-clay text-on-terracotta-clay px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-clay">
+                  <span data-design-text-token="label-lg">Donate now</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#programs" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-11 rounded-full border-2 border-forest-green text-forest-green bg-linen px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-green hover:text-on-forest-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green">
+                  <span data-design-text-token="label-lg">See our work</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Impact Stats Bar on Sage Mist -->
+      <section aria-label="Our impact across Togo" class="bg-sage-mist py-2xl border-y border-pebble">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div class="bg-deep-canopy rounded-lg p-lg flex flex-col gap-xs shadow-[0_8px_24px_-6px_rgba(31,74,55,0.12)]">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-harvest-sun tabular-nums" data-design-text-token="headline-lg">148,400+</span>
+              <span class="font-body text-body-md text-on-deep-canopy" data-design-text-token="body-md">People reached</span>
+            </div>
+            <div class="bg-deep-canopy rounded-lg p-lg flex flex-col gap-xs shadow-[0_8px_24px_-6px_rgba(31,74,55,0.12)]">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-harvest-sun tabular-nums" data-design-text-token="headline-lg">312</span>
+              <span class="font-body text-body-md text-on-deep-canopy" data-design-text-token="body-md">Water points built</span>
+            </div>
+            <div class="bg-deep-canopy rounded-lg p-lg flex flex-col gap-xs shadow-[0_8px_24px_-6px_rgba(31,74,55,0.12)]">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-harvest-sun tabular-nums" data-design-text-token="headline-lg">46</span>
+              <span class="font-body text-body-md text-on-deep-canopy" data-design-text-token="body-md">Emergency responses</span>
+            </div>
+            <div class="bg-deep-canopy rounded-lg p-lg flex flex-col gap-xs shadow-[0_8px_24px_-6px_rgba(31,74,55,0.12)]">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-harvest-sun tabular-nums" data-design-text-token="headline-lg">28,900</span>
+              <span class="font-body text-body-md text-on-deep-canopy" data-design-text-token="body-md">Hygiene kits delivered</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. What We Do -->
+      <section id="programs" class="relative bg-sandstone-cream py-3xl overflow-hidden">
+        <!-- Subtle Organic Leaf Watermark -->
+        <svg class="absolute -right-16 top-12 w-72 h-72 text-fresh-leaf opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+          <path d="M165 25C105 28 52 72 42 135c-3 18-1 33 5 40 8 5 24 2 42-6 58-26 96-84 76-144z"></path>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-lg md:px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-canopy text-balance" data-design-text-token="headline-lg">What we do</h2>
+            <p class="font-body text-body-lg text-stone-gray text-pretty" data-design-text-token="body-lg">
+              Three interconnected programs built with local leaders to protect health and strengthen community resilience.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Card 1: Emergency Relief -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <div class="w-12 h-12 rounded-full bg-sage-mist flex items-center justify-center text-forest-green" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-9-9.5A5.25 5.25 0 0112 6.5a5.25 5.25 0 019 5c-2 5-9 9.5-9 9.5z"></path>
+                </svg>
+              </div>
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Emergency Relief</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Rapid water trucking, safe shelter supplies, and essential family kits when floods or dry-season crises strike.
+                </p>
+              </div>
+              <footer class="mt-auto pt-sm">
+                <a href="#how-it-works" class="inline-flex items-center gap-xs font-label text-label-lg text-forest-green hover:text-deep-canopy transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Learn more</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path>
+                  </svg>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 2: Clean Water -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <div class="w-12 h-12 rounded-full bg-sage-mist flex items-center justify-center text-lagoon-teal" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0 0-6 7.5-6 12a6 6 0 0012 0c0-4.5-6-12-6-12z"></path>
+                </svg>
+              </div>
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Clean Water</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Solar-powered boreholes and protected village wells engineered for reliable, clean drinking water year-round.
+                </p>
+              </div>
+              <footer class="mt-auto pt-sm">
+                <a href="#how-it-works" class="inline-flex items-center gap-xs font-label text-label-lg text-forest-green hover:text-deep-canopy transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Learn more</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path>
+                  </svg>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 3: Sanitation & Hygiene -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <div class="w-12 h-12 rounded-full bg-sage-mist flex items-center justify-center text-forest-green" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16.5C7 12.5 10.5 8 17 5c-1 6.5-4.5 11.5-10 11.5zm0 0L4 19.5"></path>
+                </svg>
+              </div>
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Sanitation &amp; Hygiene</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Dignified school latrines, handwashing stations, and community-led hygiene education that keeps families healthy.
+                </p>
+              </div>
+              <footer class="mt-auto pt-sm">
+                <a href="#how-it-works" class="inline-flex items-center gap-xs font-label text-label-lg text-forest-green hover:text-deep-canopy transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Learn more</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path>
+                  </svg>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. How Our Response Works -->
+      <section id="how-it-works" class="bg-linen py-3xl border-y border-pebble">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-canopy text-balance" data-design-text-token="headline-lg">How our response works</h2>
+            <p class="font-body text-body-lg text-stone-gray text-pretty" data-design-text-token="body-lg">
+              Every project moves from urgent listening to long-term local stewardship.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div class="bg-sandstone-cream border border-pebble rounded-lg p-lg flex flex-col gap-md">
+              <div class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green flex items-center justify-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">1</div>
+              <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Assess</h3>
+              <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                Listen to village leaders, test water tables, and map urgent family needs together.
+              </p>
+            </div>
+
+            <div class="bg-sandstone-cream border border-pebble rounded-lg p-lg flex flex-col gap-md">
+              <div class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green flex items-center justify-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">2</div>
+              <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Respond</h3>
+              <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                Deliver safe drinking water, purification supplies, and hygiene kits during emergencies.
+              </p>
+            </div>
+
+            <div class="bg-sandstone-cream border border-pebble rounded-lg p-lg flex flex-col gap-md">
+              <div class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green flex items-center justify-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">3</div>
+              <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Build</h3>
+              <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                Install solar boreholes, community taps, and school sanitation blocks with local crews.
+              </p>
+            </div>
+
+            <div class="bg-sandstone-cream border border-pebble rounded-lg p-lg flex flex-col gap-md">
+              <div class="w-10 h-10 rounded-full bg-forest-green text-on-forest-green flex items-center justify-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">4</div>
+              <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Sustain</h3>
+              <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                Train local water committees and technicians so every system thrives for generations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Where We Work (Stylized Map of Togo with 5 Regions) -->
+      <section id="where-we-work" class="bg-sandstone-cream py-3xl">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <!-- Left Text -->
+          <div class="lg:col-span-6 flex flex-col gap-lg">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-canopy text-balance" data-design-text-token="headline-lg">Where we work</h2>
+            <p class="font-body text-body-lg text-charcoal-bark text-pretty" data-design-text-token="body-lg">
+              From the dry northern plains of Savanes to coastal communities in Maritime, SYJADD partners with local municipalities across all five regions of Togo.
+            </p>
+            <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+              Our regional field teams coordinate borehole maintenance, school WASH clubs, and rapid flood response from Lomé to Dapaong.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-sm">
+              <div class="flex items-center gap-sm bg-linen border border-pebble rounded-lg px-md py-sm">
+                <span class="w-3 h-3 rounded-full bg-lagoon-teal shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-deep-canopy" data-design-text-token="label-sm">Savanes — Dapaong</span>
+              </div>
+              <div class="flex items-center gap-sm bg-linen border border-pebble rounded-lg px-md py-sm">
+                <span class="w-3 h-3 rounded-full bg-lagoon-teal shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-deep-canopy" data-design-text-token="label-sm">Kara — Kara</span>
+              </div>
+              <div class="flex items-center gap-sm bg-linen border border-pebble rounded-lg px-md py-sm">
+                <span class="w-3 h-3 rounded-full bg-lagoon-teal shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-deep-canopy" data-design-text-token="label-sm">Centrale — Sokodé</span>
+              </div>
+              <div class="flex items-center gap-sm bg-linen border border-pebble rounded-lg px-md py-sm">
+                <span class="w-3 h-3 rounded-full bg-lagoon-teal shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-deep-canopy" data-design-text-token="label-sm">Plateaux — Atakpamé</span>
+              </div>
+              <div class="flex items-center gap-sm bg-linen border border-pebble rounded-lg px-md py-sm sm:col-span-2">
+                <span class="w-3 h-3 rounded-full bg-terracotta-clay shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-deep-canopy" data-design-text-token="label-sm">Maritime — Lomé (Headquarters)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stylized Togo Map -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-md bg-linen border border-pebble rounded-lg p-xl shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <svg viewBox="0 0 320 460" class="w-full h-auto" role="img" aria-label="Stylized map of Togo showing SYJADD pins in Savanes, Kara, Centrale, Plateaux, and Maritime regions">
+                <!-- Decorative water ripple behind -->
+                <circle cx="160" cy="230" r="145" fill="#CFE0C8" opacity="0.35"></circle>
+
+                <!-- Stylized Togo Silhouette (elongated north-south with 5 regional divisions) -->
+                <path d="M112 24 L166 20 L182 48 L174 86 L194 118 L188 164 L204 205 L196 258 L206 312 L192 365 L212 406 L186 432 L134 438 L124 410 L134 360 L122 308 L116 252 L126 196 L114 148 L124 102 L106 60 Z" fill="#CFE0C8" stroke="#2F6B4F" stroke-width="2.5" stroke-linejoin="round"></path>
+
+                <!-- Subtle regional boundary lines -->
+                <path d="M114 92 Q150 86 180 96" stroke="#2F6B4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" fill="none"></path>
+                <path d="M118 162 Q156 156 190 168" stroke="#2F6B4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" fill="none"></path>
+                <path d="M122 240 Q160 236 198 244" stroke="#2F6B4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" fill="none"></path>
+                <path d="M128 345 Q162 340 198 352" stroke="#2F6B4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" fill="none"></path>
+
+                <!-- Pin 1: Savanes -->
+                <g transform="translate(142, 54)">
+                  <circle cx="0" cy="0" r="10" fill="#256D7E" opacity="0.22"></circle>
+                  <circle cx="0" cy="0" r="5.5" fill="#256D7E" stroke="#FBF8F1" stroke-width="2"></circle>
+                  <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="600">Savanes</text>
+                </g>
+
+                <!-- Pin 2: Kara -->
+                <g transform="translate(160, 126)">
+                  <circle cx="0" cy="0" r="10" fill="#256D7E" opacity="0.22"></circle>
+                  <circle cx="0" cy="0" r="5.5" fill="#256D7E" stroke="#FBF8F1" stroke-width="2"></circle>
+                  <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="600">Kara</text>
+                </g>
+
+                <!-- Pin 3: Centrale -->
+                <g transform="translate(158, 202)">
+                  <circle cx="0" cy="0" r="10" fill="#256D7E" opacity="0.22"></circle>
+                  <circle cx="0" cy="0" r="5.5" fill="#256D7E" stroke="#FBF8F1" stroke-width="2"></circle>
+                  <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="600">Centrale</text>
+                </g>
+
+                <!-- Pin 4: Plateaux -->
+                <g transform="translate(158, 294)">
+                  <circle cx="0" cy="0" r="10" fill="#256D7E" opacity="0.22"></circle>
+                  <circle cx="0" cy="0" r="5.5" fill="#256D7E" stroke="#FBF8F1" stroke-width="2"></circle>
+                  <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="600">Plateaux</text>
+                </g>
+
+                <!-- Pin 5: Maritime (HQ) -->
+                <g transform="translate(168, 404)">
+                  <circle cx="0" cy="0" r="12" fill="#A9552A" opacity="0.25"></circle>
+                  <circle cx="0" cy="0" r="6.5" fill="#A9552A" stroke="#FBF8F1" stroke-width="2"></circle>
+                  <text x="16" y="4" fill="#1F4A37" font-family="Inter, sans-serif" font-size="13" font-weight="700">Maritime (Lomé)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Community Story -->
+      <section aria-label="Community story" class="bg-sage-mist py-3xl border-y border-pebble">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl">
+          <div class="bg-linen border border-pebble rounded-lg overflow-hidden shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmDMs2W8ewHwh1uU_r81jFJoIviuGqe65C2_-_6r18Iag_VTmeSucrdlLr1kPVfOkoYU1hkG4rCil0N5pJmMBWsiCplpxBVySZKkSaaRiPDRjhpBbOSKqbR9mgSyoNmZqW_pcXaTx3IOpCR6wgrmEDiNrr_6fMyIxloJQ-yKiP2fSZMu6RungPYB4Z2ywvPRh1ltQ8ziZrwRdpk_Xij_pSnUspfMJ9mdEWdWqLKm21xr7WC9KspqZLccGqKFcZxBWg" alt="Portrait of Afiwa Mensah smiling beside her village&#39;s clean water tap in the Plateaux region of Togo" class="w-full h-72 lg:h-full object-cover object-center">
+            </div>
+            <div class="lg:col-span-6 p-xl md:p-2xl flex flex-col justify-center gap-lg">
+              <svg class="w-10 h-10 text-fresh-leaf" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M10 8C6.5 10.5 4 14.5 4 19c0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L10 8zm14 0c-3.5 2.5-6 6.5-6 11 0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L24 8z"></path>
+              </svg>
+              <blockquote class="font-headline text-headline-md text-deep-canopy text-pretty" data-design-text-token="headline-md">
+                “Before the solar well opened in our village, my daughters walked an hour before dawn every morning. Today they fill our jars in five minutes and arrive at school rested and on time.”
+              </blockquote>
+              <div class="flex flex-col gap-xs pt-sm border-t border-pebble">
+                <span class="font-label text-label-lg text-deep-canopy" data-design-text-token="label-lg">Afiwa Mensah</span>
+                <span class="font-body text-body-md text-stone-gray" data-design-text-token="body-md">Water Committee Treasurer, Plateaux Region</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Get Involved -->
+      <section id="get-involved" class="bg-sandstone-cream py-3xl">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-canopy text-balance" data-design-text-token="headline-lg">Get involved</h2>
+            <p class="font-body text-body-lg text-stone-gray text-pretty" data-design-text-token="body-lg">
+              Stand with communities across Togo by funding clean water, sharing your skills, or building a lasting partnership.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Donate -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Donate</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Every contribution directly funds solar boreholes, emergency hygiene kits, and local maintenance training.
+                </p>
+              </div>
+              <footer class="mt-auto pt-md">
+                <!-- COMPONENT: button-primary -->
+                <a href="#newsletter" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-11 rounded-full bg-terracotta-clay text-on-terracotta-clay px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-clay">
+                  <span data-design-text-token="label-lg">Donate now</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Volunteer -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Volunteer</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Join our community health educators, water engineers, and local relief coordinators across Togo.
+                </p>
+              </div>
+              <footer class="mt-auto pt-md">
+                <!-- COMPONENT: button-secondary -->
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-11 rounded-full border-2 border-forest-green text-forest-green bg-linen px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-green hover:text-on-forest-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green">
+                  <span data-design-text-token="label-lg">Apply to volunteer</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Partner with us -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-linen border border-pebble rounded-lg p-xl flex flex-col gap-md shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <header>
+                <h3 class="font-headline text-headline-sm text-deep-canopy" data-design-text-token="headline-sm">Partner with us</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-stone-gray text-pretty" data-design-text-token="body-md">
+                  Collaborate as an institutional, NGO, or diaspora partner to expand rural water and sanitation access.
+                </p>
+              </div>
+              <footer class="mt-auto pt-md">
+                <!-- COMPONENT: button-secondary -->
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-11 rounded-full border-2 border-forest-green text-forest-green bg-linen px-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-green hover:text-on-forest-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green">
+                  <span data-design-text-token="label-lg">Start a partnership</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Latest News -->
+      <section id="news" class="bg-linen py-3xl border-t border-pebble">
+        <div class="max-w-6xl mx-auto px-lg md:px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-canopy text-balance" data-design-text-token="headline-lg">Latest news</h2>
+            <p class="font-body text-body-lg text-stone-gray text-pretty" data-design-text-token="body-lg">
+              Stories and field updates from our water, sanitation, and emergency teams.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Article 1 -->
+            <article class="h-full bg-sandstone-cream border border-pebble rounded-lg overflow-hidden flex flex-col shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrClGUFEgBUPBphT37MiJczx2LgdLpRnbMNInNEpYWi1pResM0secHLRhuC3Gd-LQVM_-W6-aVhJoopCpOYkk7aCtKo5YlYEQQHCzV4Rb5ceh9D6tapcwoKw0J8nG-wptQG0oWzA5nXA1OK9tmszHyPL7GW1nposG80if3KEGufqx7WxGYQ3HJ5gNUwNeWsZZx3UBNO6c6qks_NV1lP-3d-l-PllBa1VvjLDoEU7zC0W_6i0ONo38wvwPlg" alt="Local technicians and village elders testing clean water from a new solar borehole in Kara" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <span class="inline-flex items-center rounded-full bg-lagoon-teal text-on-lagoon-teal px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Clean Water</span>
+                  <time datetime="2026-11-14" class="font-label text-label-sm text-stone-gray" data-design-text-token="label-sm">November 14, 2026</time>
+                </div>
+                <h3 class="font-headline text-headline-sm text-deep-canopy text-balance" data-design-text-token="headline-sm">
+                  <a href="#news" class="hover:text-forest-green transition-colors duration-state-change">Twelve new solar-powered boreholes bring year-round water to Kara villages</a>
+                </h3>
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="h-full bg-sandstone-cream border border-pebble rounded-lg overflow-hidden flex flex-col shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDL2ml9SBrxZ-oePgslVi-jgYfnvFSwQaqA8ve78XmhPPufAGjCyrzT0RU6TAajcLzL_Y4mAwr1c_9bL-xqyM9FgWWhPOGWW-Xu71tFcbUnZUYQ8S_J2x5fg0hBOfijhhgj7iSf3k761ID9GmTr7FQ4fbo_j0dWXqq9KQjNAJMO7tsYd9WOu-MHX1Pg-BLlJZImEHHanLklsWO4qij7WNCT-nqOtZC4kGdb_ZAWqpEQaHVYbX0QBfn-gDeb0nqk" alt="Primary school students in Togo washing hands with soap at an outdoor handwashing station" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <span class="inline-flex items-center rounded-full bg-forest-green text-on-forest-green px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Sanitation &amp; Hygiene</span>
+                  <time datetime="2026-10-28" class="font-label text-label-sm text-stone-gray" data-design-text-token="label-sm">October 28, 2026</time>
+                </div>
+                <h3 class="font-headline text-headline-sm text-deep-canopy text-balance" data-design-text-token="headline-sm">
+                  <a href="#news" class="hover:text-forest-green transition-colors duration-state-change">Student hygiene clubs launch handwashing stations across 18 rural primary schools</a>
+                </h3>
+              </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="h-full bg-sandstone-cream border border-pebble rounded-lg overflow-hidden flex flex-col shadow-[0_8px_24px_-6px_rgba(31,74,55,0.08)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvrE70lb-Yl9cPJezIpGlYvqoMqObrfjA3aNx8_Vklhj8E9sHpSIXOjJKr5pvPfR8MRBvS7Koz6xIsT_p7IlFqt1QyS-ukZvAKxhrzkMzHwOISE7X1QOD6YRdlXZWs1lRT7Tq3SOBmq6xWg2JbtO5Bj_7EvLbFDTr27kT9hFWlyf3dQCcP3PbDR01JttQ-zTlBkC3Lr77kp7JjEZC5JPJoVoexxRQIM-59FJ9KtATBWQba2vnWHjCv8N06tEfCcfs" alt="SYJADD volunteers loading water containers and hygiene kits for flood relief in Lomé" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <span class="inline-flex items-center rounded-full bg-terracotta-clay text-on-terracotta-clay px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Emergency Relief</span>
+                  <time datetime="2026-10-09" class="font-label text-label-sm text-stone-gray" data-design-text-token="label-sm">October 9, 2026</time>
+                </div>
+                <h3 class="font-headline text-headline-sm text-deep-canopy text-balance" data-design-text-token="headline-sm">
+                  <a href="#news" class="hover:text-forest-green transition-colors duration-state-change">Rapid flood response delivers safe water and hygiene kits to 1,400 families in Maritime</a>
+                </h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Newsletter Signup Band in Forest Green -->
+      <section id="newsletter" class="bg-forest-green text-on-forest-green py-3xl">
+        <div class="max-w-4xl mx-auto px-lg md:px-xl text-center flex flex-col items-center gap-lg">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-forest-green text-balance" data-design-text-token="headline-lg">
+            Stay close to the work in Togo
+          </h2>
+          <p class="font-body text-body-lg text-on-forest-green/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+            Receive monthly field updates, water point milestones, and urgent relief alerts from our team in Lomé.
+          </p>
+
+          <form id="newsletter-form" class="w-full max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-sm pt-sm">
+            <input id="newsletter-email" type="email" required aria-label="Email address" placeholder="Enter your email address" class="flex-1 rounded-full bg-linen border border-pebble px-lg py-md font-body text-body-md text-charcoal-bark placeholder:text-stone-gray focus:border-harvest-sun focus:ring-2 focus:ring-harvest-sun/40">
+            <button type="submit" class="rounded-full bg-harvest-sun text-on-harvest-sun px-xl py-md font-label text-label-lg transition-opacity duration-state-change hover:opacity-95 shrink-0">
+              <span data-design-text-token="label-lg">Subscribe</span>
+            </button>
+          </form>
+          <p id="newsletter-status" class="hidden font-body text-body-md text-on-forest-green" role="status" data-design-text-token="body-md">
+            Thank you for joining SYJADD’s community updates.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Footer in Deep Canopy -->
+    <footer id="contact" class="bg-deep-canopy text-on-deep-canopy py-3xl">
+      <div class="max-w-6xl mx-auto px-lg md:px-xl flex flex-col gap-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+          <!-- Brand & Mission -->
+          <div class="md:col-span-5 flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded-full bg-forest-green flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 3C16 3 7 13.2 7 19.5C7 24.47 11.03 28.5 16 28.5C20.97 28.5 25 24.47 25 19.5C25 13.2 16 3 16 3Z" stroke="#FBF8F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16 24.5C16 19.5 19 15.5 22.5 14C21.5 19 19.5 22.5 16 24.5Z" fill="#7FA65A" stroke="#FBF8F1" stroke-width="1.25" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="font-headline text-headline-sm text-on-deep-canopy" data-design-text-token="headline-sm">SYJADD</span>
+            </div>
+            <p class="font-body text-body-md text-on-deep-canopy/85 max-w-sm text-pretty" data-design-text-token="body-md">
+              A Togolese nonprofit advancing safe water, dignified sanitation, and timely emergency relief across all five regions of Togo.
+            </p>
+            <div class="flex items-center gap-sm pt-xs">
+              <a href="https://syjadd.org" aria-label="SYJADD on Facebook" class="w-10 h-10 rounded-full bg-forest-green flex items-center justify-center text-on-forest-green hover:opacity-90 transition-opacity duration-state-change">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+                </svg>
+              </a>
+              <a href="https://syjadd.org" aria-label="SYJADD on Instagram" class="w-10 h-10 rounded-full bg-forest-green flex items-center justify-center text-on-forest-green hover:opacity-90 transition-opacity duration-state-change">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
+              <a href="https://syjadd.org" aria-label="SYJADD on LinkedIn" class="w-10 h-10 rounded-full bg-forest-green flex items-center justify-center text-on-forest-green hover:opacity-90 transition-opacity duration-state-change">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3 flex flex-col gap-md">
+            <h3 class="font-label text-label-lg text-on-deep-canopy" data-design-text-token="label-lg">Quick links</h3>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="#about" class="font-body text-body-md text-on-deep-canopy/85 hover:text-on-deep-canopy" data-design-text-token="body-md">About</a></li>
+              <li><a href="#programs" class="font-body text-body-md text-on-deep-canopy/85 hover:text-on-deep-canopy" data-design-text-token="body-md">Programs</a></li>
+              <li><a href="#where-we-work" class="font-body text-body-md text-on-deep-canopy/85 hover:text-on-deep-canopy" data-design-text-token="body-md">Where We Work</a></li>
+              <li><a href="#get-involved" class="font-body text-body-md text-on-deep-canopy/85 hover:text-on-deep-canopy" data-design-text-token="body-md">Get Involved</a></li>
+              <li><a href="#news" class="font-body text-body-md text-on-deep-canopy/85 hover:text-on-deep-canopy" data-design-text-token="body-md">News</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <h3 class="font-label text-label-lg text-on-deep-canopy" data-design-text-token="label-lg">Contact</h3>
+            <address class="not-italic flex flex-col gap-sm font-body text-body-md text-on-deep-canopy/85">
+              <span data-design-text-token="body-md">Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo</span>
+              <a href="mailto:contact@syjadd.org" class="hover:text-on-deep-canopy" data-design-text-token="body-md">contact@syjadd.org</a>
+              <a href="tel:+22822214890" class="hover:text-on-deep-canopy tabular-nums" data-design-text-token="body-md">+228 22 21 48 90</a>
+            </address>
+          </div>
+        </div>
+
+        <div class="pt-lg border-t border-on-deep-canopy/20 flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p class="font-body text-label-sm text-on-deep-canopy/80" data-design-text-token="label-sm">© 2026 SYJADD. All rights reserved.</p>
+          <p class="font-body text-label-sm text-on-deep-canopy/80" data-design-text-token="label-sm">syjadd.org</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          if (isHidden) {
+            menu.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('newsletter-form');
+      var status = document.getElementById('newsletter-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
