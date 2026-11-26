@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Field from '../components/Field.astro';
+import FormFooter from '../components/FormFooter.astro';
+import { settings } from '../lib/site';
+import { img } from '../lib/images';
+
+const donation = settings.donation;
+const checkoutUrl = import.meta.env.PUBLIC_DONATION_URL || '';
+const bank = donation.bankTransfer;
+const hasBank = Boolean(bank.iban || bank.bankName);
+const mobile = donation.mobileMoney.filter((m) => m.number);
+const programs = [
+  { value: '', label: 'Where it is needed most' },
+  { value: 'emergency-relief', label: 'Emergency relief' },
+  { value: 'clean-water', label: 'Clean water' },
+  { value: 'sanitation-hygiene', label: 'Sanitation & hygiene' },
+  { value: 'community-health', label: 'Community health' },
+];
+const methods = [
+  { key: 'card', label: 'Card' },
+  { key: 'paypal', label: 'PayPal' },
+  { key: 'bank_transfer', label: 'Bank transfer' },
+  { key: 'mobile_money', label: 'Mobile Money' },
+];
+---
+
+<BaseLayout title="Donate" description="Donate to SYJADD to bring clean water, sanitation and emergency relief to families in Togo. One-time or monthly, by card, PayPal, bank transfer or mobile money." hideDonateBar>
+  <section class="bg-sandstone-cream py-2xl md:py-3xl">
+    <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
+      <!-- Left: why give -->
+      <div class="flex flex-col gap-lg lg:col-span-6">
+        <nav aria-label="Breadcrumb" class="text-label-sm text-stone-gray"><a href="/" class="hover:underline">Home</a> / <span aria-current="page">Donate</span></nav>
+        <h1 class="h1">Your gift brings clean water and care to families in Togo</h1>
+        <p class="text-body-lg text-stone-gray">Every donation goes to work in the field: boreholes, hygiene kits and emergency response delivered by local teams.</p>
+        <img src={img('placeholder:well')} alt="Community members collecting clean water at a village well" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
+        <ul class="flex flex-col gap-md" aria-label="What your gift can do">
+          {
+            donation.impactExamples.map((ex) => (
+              <li class="card flex items-center gap-md p-md">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-harvest-sun/25 font-display text-title-md text-deep-canopy">${ex.amount}</span>
+                <span class="text-body-md">{ex.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Right: donation card -->
+      <div class="lg:col-span-6">
+        <div id="donate-card" class="card flex flex-col gap-lg p-lg md:p-xl lg:sticky lg:top-28" data-checkout={checkoutUrl}>
+          <h2 class="h3">Make a donation</h2>
+
+          <!-- Frequency -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend class="label mb-sm">How often?</legend>
+            <div class="grid grid-cols-2 gap-xs rounded-full border border-pebble bg-sandstone-cream p-xs">
+              <label class="cursor-pointer">
+                <input type="radio" name="d_frequency" value="one-time" class="peer sr-only" checked />
+                <span class="flex min-h-[44px] items-center justify-center rounded-full font-label text-label-lg text-forest-green transition-colors peer-checked:bg-forest-green peer-checked:text-on-forest-green peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-forest-green">One-time</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="d_frequency" value="monthly" class="peer sr-only" />
+                <span class="flex min-h-[44px] items-center justify-center rounded-full font-label text-label-lg text-forest-green transition-colors peer-checked:bg-forest-green peer-checked:text-on-forest-green peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-forest-green">Monthly</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Amount -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend class="label mb-sm">Amount (USD)</legend>
+            <div class="grid grid-cols-2 gap-sm sm:grid-cols-4">
+              {
+                donation.amounts.map((a, i) => (
+                  <label class="cursor-pointer">
+                    <input type="radio" name="d_amount" value={a} class="peer sr-only" checked={i === 1} />
+                    <span class="flex min-h-[52px] items-center justify-center rounded-full border-2 border-pebble bg-sandstone-cream font-label text-title-md text-deep-canopy transition-colors peer-checked:border-terracotta-clay peer-checked:bg-terracotta-clay/10 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-terracotta-clay">${a}</span>
+                  </label>
+                ))
+              }
+              <label class="cursor-pointer">
+                <input type="radio" name="d_amount" value="custom" class="peer sr-only" />
+                <span class="flex min-h-[52px] items-center justify-center rounded-full border-2 border-pebble bg-sandstone-cream font-label text-label-lg text-deep-canopy transition-colors peer-checked:border-terracotta-clay peer-checked:bg-terracotta-clay/10 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-terracotta-clay">Custom</span>
+              </label>
+            </div>
+            <div id="custom-wrap" class="field" hidden>
+              <label for="custom-amount" class="label">Your amount (USD)</label>
+              <input id="custom-amount" type="number" inputmode="decimal" min="1" step="1" placeholder="e.g. 75" class="input" />
+            </div>
+            <p id="impact-line" class="rounded-md bg-sage-mist px-md py-sm text-body-md text-deep-canopy" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="program" class="label">Direct my gift to</label>
+            <select id="program" class="input">
+              {programs.map((p) => <option value={p.value}>{p.label}</option>)}
+            </select>
+          </div>
+
+          <!-- Payment method tabs -->
+          <div class="flex flex-col gap-md">
+            <p class="label" id="method-label">Payment method</p>
+            <div role="tablist" aria-labelledby="method-label" class="grid grid-cols-2 gap-xs sm:grid-cols-4">
+              {
+                methods.map((m, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`mtab-${m.key}`}
+                    aria-controls={`mpanel-${m.key}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-method={m.key}
+                    class="min-h-[44px] rounded-md border border-pebble bg-sandstone-cream px-sm font-label text-label-sm text-charcoal-bark transition-colors aria-selected:border-forest-green aria-selected:bg-forest-green aria-selected:text-on-forest-green"
+                  >
+                    {m.label}
+                  </button>
+                ))
+              }
+            </div>
+
+            <!-- Card & PayPal: hosted checkout -->
+            {
+              ['card', 'paypal'].map((k, i) => (
+                <div role="tabpanel" id={`mpanel-${k}`} aria-labelledby={`mtab-${k}`} hidden={i !== 0} class="flex flex-col gap-md">
+                  {checkoutUrl ? (
+                    <>
+                      <p class="text-body-md text-stone-gray">
+                        You will complete your gift on our secure payment partner's page. SYJADD never sees or stores your card details.
+                      </p>
+                      <a href={checkoutUrl} data-checkout-link class="btn-primary w-full text-title-md" rel="noopener">
+                        <Icon name="lock" class="h-5 w-5" /> Donate securely <span data-summary></span>
+                      </a>
+                    </>
+                  ) : (
+                    <p class="rounded-md border border-harvest-sun/60 bg-harvest-sun/10 px-md py-sm text-body-md text-deep-canopy">
+                      Online {k === 'card' ? 'card' : 'PayPal'} payments are being set up. In the meantime, please give by bank transfer or mobile money, or email{' '}
+                      <a class="underline" href={`mailto:${settings.organization.donationEmail}`}>{settings.organization.donationEmail}</a>.
+                    </p>
+                  )}
+                </div>
+              ))
+            }
+
+            <!-- Bank & mobile money: pledge saved in the database -->
+            {
+              ['bank_transfer', 'mobile_money'].map((k) => (
+                <div role="tabpanel" id={`mpanel-${k}`} aria-labelledby={`mtab-${k}`} hidden class="flex flex-col gap-md">
+                  {k === 'bank_transfer' ? (
+                    hasBank ? (
+                      <dl class="grid grid-cols-[auto,1fr] gap-x-md gap-y-xs rounded-md bg-sandstone-cream p-md text-body-md">
+                        <dt class="text-stone-gray">Bank</dt><dd>{bank.bankName}</dd>
+                        <dt class="text-stone-gray">Account name</dt><dd>{bank.accountName}</dd>
+                        <dt class="text-stone-gray">IBAN</dt><dd class="break-all font-mono">{bank.iban}</dd>
+                        <dt class="text-stone-gray">SWIFT/BIC</dt><dd class="font-mono">{bank.swift}</dd>
+                      </dl>
+                    ) : (
+                      <p class="text-body-md text-stone-gray">Leave your details below and we will email you SYJADD's bank details with your reference.</p>
+                    )
+                  ) : mobile.length ? (
+                    <ul class="flex flex-col gap-xs rounded-md bg-sandstone-cream p-md text-body-md">
+                      {mobile.map((m) => <li><span class="text-stone-gray">{m.provider}:</span> <span class="font-mono">{m.number}</span></li>)}
+                    </ul>
+                  ) : (
+                    <p class="text-body-md text-stone-gray">T-Money and Flooz / Moov Money are accepted. Leave your details and we will send you the number with your reference.</p>
+                  )}
+
+                  <form data-form data-pledge action="/api/pledge" method="post" class="relative flex flex-col gap-md border-t border-pebble pt-md" novalidate>
+                    <p class="text-body-md">Tell us about your gift so we can match your transfer and send a receipt.</p>
+                    <Field name="full_name" label="Full name" required autocomplete="name" maxlength={120} />
+                    <Field name="email" label="Email" type="email" required autocomplete="email" maxlength={200} />
+                    <input type="hidden" name="method" value={k} />
+                    <input type="hidden" name="amount" value="50" />
+                    <input type="hidden" name="currency" value="USD" />
+                    <input type="hidden" name="frequency" value="one-time" />
+                    <input type="hidden" name="program" value="" />
+                    <p class="error-text" data-error-for="amount" hidden></p>
+                    <FormFooter submitLabel="Confirm my pledge" variant="primary" />
+                  </form>
+                </div>
+              ))
+            }
+          </div>
+
+          <ul class="grid grid-cols-1 gap-sm border-t border-pebble pt-md text-label-sm text-stone-gray sm:grid-cols-3">
+            <li class="flex items-center gap-xs"><Icon name="lock" class="h-4 w-4 text-forest-green" /> Secure payments</li>
+            <li class="flex items-center gap-xs"><Icon name="shield" class="h-4 w-4 text-forest-green" /> No card data stored</li>
+            <li class="flex items-center gap-xs"><Icon name="file" class="h-4 w-4 text-forest-green" /> Receipt by email</li>
+          </ul>
+          <p class="text-label-sm text-stone-gray">
+            We publish how funds are used in our <a href="/about#transparency" class="underline underline-offset-4">annual reports</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline type="application/json" id="impact-data" set:html={JSON.stringify(donation.impactExamples)}></script>
+</BaseLayout>
+
+<script>
+  const card = document.getElementById('donate-card')!;
+  const impacts = JSON.parse(document.getElementById('impact-data')!.textContent!) as { amount: number; text: string }[];
+  const customWrap = document.getElementById('custom-wrap')!;
+  const customInput = document.getElementById('custom-amount') as HTMLInputElement;
+  const impactLine = document.getElementById('impact-line')!;
+  const programSel = document.getElementById('program') as HTMLSelectElement;
+
+  // Pre-select from ?amount=&program= (links from program pages)
+  const params = new URLSearchParams(location.search);
+  const qAmount = params.get('amount');
+  const qProgram = params.get('program');
+  if (qProgram) programSel.value = qProgram;
+  if (qAmount) {
+    const preset = card.querySelector<HTMLInputElement>(`input[name="d_amount"][value="${CSS.escape(qAmount)}"]`);
+    if (preset) preset.checked = true;
+    else if (Number(qAmount) > 0) {
+      card.querySelector<HTMLInputElement>('input[name="d_amount"][value="custom"]')!.checked = true;
+      customInput.value = qAmount;
+    }
+  }
+
+  const state = () => {
+    const sel = card.querySelector<HTMLInputElement>('input[name="d_amount"]:checked')!.value;
+    const amount = sel === 'custom' ? Number(customInput.value) || 0 : Number(sel);
+    const frequency = card.querySelector<HTMLInputElement>('input[name="d_frequency"]:checked')!.value;
+    return { amount, frequency, custom: sel === 'custom', program: programSel.value };
+  };
+
+  function update() {
+    const s = state();
+    customWrap.hidden = !s.custom;
+    const best = [...impacts].reverse().find((i) => s.amount >= i.amount);
+    const per = s.frequency === 'monthly' ? ' every month' : '';
+    impactLine.textContent =
+      s.amount > 0
+        ? best
+          ? `$${s.amount}${per} ${best.text}.`
+          : `$${s.amount}${per} helps us respond where the need is greatest.`
+        : 'Enter an amount to see what it can do.';
+
+    // Hosted checkout link (Donorbox / Stripe Payment Link). Donorbox reads
+    // `amount` and `default_interval`; other providers ignore unknown params.
+    const base = card.dataset.checkout;
+    document.querySelectorAll<HTMLAnchorElement>('[data-checkout-link]').forEach((a) => {
+      if (!base) return;
+      const u = new URL(base);
+      if (s.amount > 0) u.searchParams.set('amount', String(s.amount));
+      u.searchParams.set('default_interval', s.frequency === 'monthly' ? 'm' : 'o');
+      if (s.program) u.searchParams.set('designation', s.program);
+      a.href = u.toString();
+      const summary = a.querySelector('[data-summary]');
+      if (summary) summary.textContent = s.amount > 0 ? `$${s.amount}${s.frequency === 'monthly' ? '/month' : ''}` : '';
+    });
+
+    // Keep the pledge forms in sync
+    document.querySelectorAll<HTMLFormElement>('form[data-pledge]').forEach((f) => {
+      (f.elements.namedItem('amount') as HTMLInputElement).value = String(s.amount || '');
+      (f.elements.namedItem('frequency') as HTMLInputElement).value = s.frequency;
+      (f.elements.namedItem('program') as HTMLInputElement).value = s.program;
+    });
+  }
+
+  card.addEventListener('change', update);
+  customInput.addEventListener('input', update);
+  update();
+
+  // Payment method tabs
+  const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-method]'));
+  const select = (tab: HTMLButtonElement) =>
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

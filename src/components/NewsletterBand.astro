@@ -1,0 +1,34 @@
+---
+// Newsletter signup → /api/newsletter → newsletter_subscribers table.
+---
+
+<section id="newsletter" class="bg-forest-green py-3xl text-on-forest-green">
+  <div class="mx-auto flex max-w-4xl flex-col items-center gap-lg px-lg text-center md:px-xl">
+    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">Stay close to the work in Togo</h2>
+    <p class="max-w-prose text-body-lg text-on-forest-green/90">
+      Monthly field updates, water point milestones and urgent relief alerts from our team in Lomé. No spam, unsubscribe anytime.
+    </p>
+    <form data-form action="/api/newsletter" method="post" class="relative flex w-full max-w-xl flex-col gap-sm" novalidate>
+      <div class="flex flex-col gap-sm sm:flex-row">
+        <label for="nl-email" class="sr-only">Email address</label>
+        <input
+          id="nl-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="Your email address"
+          class="min-h-[48px] flex-1 rounded-full border border-pebble bg-linen px-lg font-body text-body-md text-charcoal-bark placeholder:text-stone-gray focus:border-harvest-sun focus:ring-2 focus:ring-harvest-sun/50"
+        />
+        <button type="submit" class="btn-sun shrink-0 px-xl">Subscribe</button>
+      </div>
+      <p class="error-text text-left !text-harvest-sun" data-error-for="email" hidden></p>
+      <div class="absolute -left-[9999px]" aria-hidden="true">
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="_ts" value="" />
+      <input type="hidden" name="source" value="website" />
+      <p data-status role="status" tabindex="-1" hidden></p>
+    </form>
+  </div>
+</section>

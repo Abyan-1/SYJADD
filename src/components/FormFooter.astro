@@ -1,0 +1,39 @@
+---
+// Consent checkbox, spam traps, status region and submit button shared by all forms.
+import Icon from './Icon.astro';
+
+interface Props {
+  submitLabel: string;
+  variant?: 'primary' | 'green';
+  consent?: boolean;
+}
+const { submitLabel, variant = 'green', consent = true } = Astro.props;
+---
+
+<!-- Spam traps: hidden from people, filled by bots -->
+<div class="absolute -left-[9999px]" aria-hidden="true">
+  <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+</div>
+<input type="hidden" name="_ts" value="" />
+
+{
+  consent && (
+    <div class="field">
+      <label class="flex items-start gap-sm text-body-md text-charcoal-bark">
+        <input type="checkbox" name="consent" required class="checkbox" />
+        <span>
+          I agree that SYJADD may store and use these details to respond to me, as described in the{' '}
+          <a href="/privacy-policy" class="text-forest-green underline underline-offset-4">privacy policy</a>.
+        </span>
+      </label>
+      <p class="error-text" data-error-for="consent" hidden />
+    </div>
+  )
+}
+
+<p data-status role="status" tabindex="-1" hidden></p>
+
+<button type="submit" class={variant === 'primary' ? 'btn-primary w-full sm:w-auto' : 'btn-green w-full sm:w-auto'}>
+  {variant === 'primary' && <Icon name="lock" class="h-5 w-5" />}
+  {submitLabel}
+</button>

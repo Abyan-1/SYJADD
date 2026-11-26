@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+}
+const {
+  title = 'Your gift brings clean water and care to families in Togo',
+  text = 'Every contribution funds boreholes, hygiene kits and emergency response, delivered by local teams.',
+  href = '/donate',
+  label = 'Donate now',
+} = Astro.props;
+---
+
+<section class="bg-sandstone-cream py-3xl">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-xl bg-forest-green px-lg py-2xl text-on-forest-green md:px-3xl">
+      <svg class="pointer-events-none absolute -bottom-6 right-0 h-40 w-[520px] text-sage-mist opacity-15" viewBox="0 0 520 160" fill="currentColor" aria-hidden="true">
+        <path d="M0 160h520V60C430 110 340 20 250 60S70 120 0 70z" />
+      </svg>
+      <div class="relative flex flex-col items-start gap-lg md:flex-row md:items-center md:justify-between">
+        <div class="flex max-w-2xl flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm md:text-headline-md">{title}</h2>
+          <p class="text-body-md text-on-forest-green/90 md:text-body-lg">{text}</p>
+        </div>
+        <a href={href} class="btn-primary shrink-0 px-xl">
+          <Icon name="heart" class="h-5 w-5" />
+          {label}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

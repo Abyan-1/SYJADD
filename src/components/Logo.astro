@@ -1,0 +1,19 @@
+---
+// SYJADD mark: water drop + leaf (from the Stitch design).
+interface Props {
+  variant?: 'light' | 'dark';
+}
+const { variant = 'light' } = Astro.props;
+const onDark = variant === 'dark';
+---
+
+<span class="flex items-center gap-sm">
+  <span class:list={['flex h-10 w-10 shrink-0 items-center justify-center rounded-full', onDark ? 'bg-forest-green' : 'bg-sage-mist']} aria-hidden="true">
+    <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3S7 13.2 7 19.5a9 9 0 0 0 18 0C25 13.2 16 3 16 3Z" stroke={onDark ? '#FBF8F1' : '#256D7E'} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M16 24.5c0-5 3-9 6.5-10.5-1 5-3 8.5-6.5 10.5Z" fill="#7FA65A" stroke={onDark ? '#FBF8F1' : '#2F6B4F'} stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M16 24.5v-8" stroke={onDark ? '#FBF8F1' : '#2F6B4F'} stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </span>
+  <span class:list={['font-headline text-headline-sm tracking-tight', onDark ? 'text-on-deep-canopy' : 'text-deep-canopy']}>SYJADD</span>
+</span>

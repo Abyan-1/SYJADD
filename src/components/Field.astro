@@ -1,0 +1,55 @@
+---
+// Labelled form control with hint and error slot (WCAG: every field has a label).
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'textarea' | 'select';
+  required?: boolean;
+  placeholder?: string;
+  hint?: string;
+  autocomplete?: string;
+  options?: { value: string; label: string }[];
+  rows?: number;
+  maxlength?: number;
+  value?: string;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  placeholder,
+  hint,
+  autocomplete,
+  options = [],
+  rows = 5,
+  maxlength,
+  value,
+  class: cls,
+} = Astro.props;
+const id = `f-${name}-${Math.random().toString(36).slice(2, 7)}`;
+const describedBy = [hint ? `${id}-hint` : '', `${id}-err`].filter(Boolean).join(' ');
+---
+
+<div class:list={['field', cls]}>
+  <label for={id} class="label">
+    {label}
+    {required ? <span class="text-terracotta-clay" aria-hidden="true"> *</span> : <span class="font-normal text-stone-gray"> (optional)</span>}
+  </label>
+  {hint && <p id={`${id}-hint`} class="hint">{hint}</p>}
+  {
+    type === 'textarea' ? (
+      <textarea id={id} name={name} rows={rows} required={required} placeholder={placeholder} maxlength={maxlength} aria-describedby={describedBy} class="input">{value}</textarea>
+    ) : type === 'select' ? (
+      <select id={id} name={name} required={required} aria-describedby={describedBy} class="input">
+        <option value="" disabled selected={!value}>Choose…</option>
+        {options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
+      </select>
+    ) : (
+      <input id={id} name={name} type={type} required={required} placeholder={placeholder} autocomplete={autocomplete} maxlength={maxlength} value={value} aria-describedby={describedBy} class="input" />
+    )
+  }
+  <p id={`${id}-err`} class="error-text" data-error-for={name} hidden></p>
+</div>

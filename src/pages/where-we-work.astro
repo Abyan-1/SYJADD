@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import data from '../data/projects.json';
+import { PROGRAM_STYLE, REGIONS, type ProgramKey } from '../lib/site';
+
+const projects = data.projects.map((p, i) => ({ ...p, id: i, program: p.program as ProgramKey }));
+const programKeys = Object.keys(PROGRAM_STYLE) as ProgramKey[];
+---
+
+<BaseLayout title="Where We Work" description="Interactive map of SYJADD's water, sanitation, health and emergency projects across the five regions of Togo.">
+  <PageHero eyebrow="Across Togo" title="Where we work" intro="Explore our projects across Savanes, Kara, Centrale, Plateaux and Maritime. Select a pin to see the project and its status." crumbs={[{ href: '/where-we-work', label: 'Where We Work' }]} />
+
+  <section class="section pt-2xl">
+    <div class="container-page flex flex-col gap-lg">
+      <!-- Filters -->
+      <form id="map-filters" class="card flex flex-col gap-md p-md sm:flex-row sm:items-end" aria-label="Filter projects">
+        <div class="field flex-1">
+          <label for="f-program" class="label">Program</label>
+          <select id="f-program" name="program" class="input">
+            <option value="">All programs</option>
+            {programKeys.map((k) => <option value={k}>{PROGRAM_STYLE[k].label}</option>)}
+          </select>
+        </div>
+        <div class="field flex-1">
+          <label for="f-region" class="label">Region</label>
+          <select id="f-region" name="region" class="input">
+            <option value="">All regions</option>
+            {REGIONS.map((r) => <option value={r}>{r}</option>)}
+          </select>
+        </div>
+        <p class="text-label-sm text-stone-gray sm:pb-3" role="status" aria-live="polite"><span id="map-count">{projects.length}</span> projects shown</p>
+      </form>
+
+      <div class="grid grid-cols-1 gap-lg lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <div id="project-map" class="h-[420px] overflow-hidden rounded-lg border border-pebble bg-sage-mist md:h-[600px]" role="region" aria-label="Map of SYJADD projects in Togo"></div>
+          <ul class="mt-md flex flex-wrap gap-md text-label-sm" aria-label="Map legend">
+            {programKeys.map((k) => (
+              <li class="flex items-center gap-xs"><span class="h-3 w-3 rounded-full" style={`background:${PROGRAM_STYLE[k].hex}`} aria-hidden="true" />{PROGRAM_STYLE[k].label}</li>
+            ))}
+          </ul>
+        </div>
+
+        <ul id="project-list" class="flex max-h-[600px] flex-col gap-sm overflow-y-auto pr-xs lg:col-span-2" aria-label="Project list">
+          {
+            projects.map((p) => (
+              <li data-project={p.id} data-program={p.program} data-region={p.region}>
+                <button type="button" class="card card-hover flex w-full flex-col gap-xs p-md text-left" data-focus={p.id}>
+                  <span class="flex items-center justify-between gap-sm">
+                    <span class="flex items-center gap-xs text-label-sm text-stone-gray"><Icon name="pin" class="h-4 w-4" />{p.region}</span>
+                    <span class:list={['chip', p.status === 'ongoing' ? 'bg-sage-mist text-deep-canopy' : 'bg-pebble/70 text-charcoal-bark']}>
+                      {p.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+                    </span>
+                  </span>
+                  <span class="font-label text-label-lg text-deep-canopy">{p.name}</span>
+                  <span class="flex items-center gap-xs text-label-sm" style={`color:${PROGRAM_STYLE[p.program].hex === '#E3AC45' ? '#1F4A37' : PROGRAM_STYLE[p.program].hex}`}>
+                    <span class="h-2.5 w-2.5 rounded-full" style={`background:${PROGRAM_STYLE[p.program].hex}`} aria-hidden="true" />
+                    {PROGRAM_STYLE[p.program].label}
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="text-label-sm text-stone-gray">Locations shown are approximate. {data._note && 'Sample data shown until SYJADD publishes its project list.'}</p>
+    </div>
+  </section>
+
+  <CtaBanner title="Help us reach more villages" text="Your support brings clean water and sanitation to communities still waiting." />
+
+  <script is:inline type="application/json" id="project-data" set:html={JSON.stringify({ projects, styles: PROGRAM_STYLE })}></script>
+</BaseLayout>
+
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import L from 'leaflet';
+
+  type Project = { id: number; name: string; program: string; region: string; latitude: number; longitude: number; status: string };
+  const { projects, styles } = JSON.parse(document.getElementById('project-data')!.textContent!) as {
+    projects: Project[];
+    styles: Record<string, { label: string; hex: string }>;
+  };
+
+  const map = L.map('project-map', { scrollWheelZoom: false, zoomControl: true }).setView([8.6, 0.95], 7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const markers = new Map<number, L.CircleMarker>();
+  for (const p of projects) {
+    const st = styles[p.program];
+    const m = L.circleMarker([p.latitude, p.longitude], {
+      radius: 9,
+      color: '#FBF8F1',
+      weight: 2,
+      fillColor: st.hex,
+      fillOpacity: p.status === 'ongoing' ? 0.95 : 0.6,
+    }).bindPopup(
+      `<strong style="font-family:Inter,sans-serif;color:#1F4A37">${escape(p.name)}</strong><br>` +
+        `<span style="font-family:Inter,sans-serif">${escape(st.label)} · ${escape(p.region)}<br>Status: ${p.status === 'ongoing' ? 'Ongoing' : 'Completed'}</span>`,
+    );
+    m.addTo(map);
+    markers.set(p.id, m);
+  }
+
+  const programSel = document.getElementById('f-program') as HTMLSelectElement;
+  const regionSel = document.getElementById('f-region') as HTMLSelectElement;
+  const count = document.getElementById('map-count')!;
+
+  function applyFilters() {
+    const prog = programSel.value;
+    const region = regionSel.value;
+    const visible: L.LatLng[] = [];
+    for (const p of projects) {
+      const show = (!prog || p.program === prog) && (!region || p.region === region);
+      const m = markers.get(p.id)!;
+      if (show) {
+        m.addTo(map);
+        visible.push(m.getLatLng());
+      } else m.remove();
+      const li = document.querySelector<HTMLElement>(`[data-project="${p.id}"]`);
+      if (li) li.hidden = !show;
+    }
+    count.textContent = String(visible.length);
+    if (visible.length) map.fitBounds(L.latLngBounds(visible), { padding: [40, 40], maxZoom: 10 });
+  }
+  programSel.addEventListener('change', applyFilters);
+  regionSel.addEventListener('change', applyFilters);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-focus]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = markers.get(Number(btn.dataset.focus));
+      if (!m) return;
+      map.setView(m.getLatLng(), 10);
+      m.openPopup();
+      document.getElementById('project-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>

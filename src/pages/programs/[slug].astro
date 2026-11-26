@@ -1,0 +1,163 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { PROGRAM_STYLE, settings } from '../../lib/site';
+import { img } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((p) => ({ params: { slug: p.id }, props: { program: p, all: programs } }));
+}
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+  all: CollectionEntry<'programs'>[];
+}
+
+const { program, all } = Astro.props;
+const d = program.data;
+const style = PROGRAM_STYLE[d.key];
+const { Content } = await render(program);
+const stepIcons = ['search', 'wrench', 'flask'] as const;
+const others = all.filter((p) => p.id !== program.id).sort((a, b) => a.data.order - b.data.order);
+const amounts = settings.donation.amounts;
+---
+
+<BaseLayout title={d.title} description={d.summary} image={d.image}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-pebble bg-deep-canopy text-on-deep-canopy">
+    {d.image && <img src={img(d.image)} alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" fetchpriority="high" />}
+    <div class="absolute inset-0 bg-gradient-to-t from-deep-canopy via-deep-canopy/70 to-deep-canopy/30" aria-hidden="true"></div>
+    <div class="container-page relative flex min-h-[360px] flex-col justify-end gap-md py-2xl md:min-h-[440px]">
+      <nav aria-label="Breadcrumb" class="text-label-sm text-on-deep-canopy/85">
+        <a href="/" class="hover:underline">Home</a> <span aria-hidden="true">/</span>
+        <a href="/programs" class="hover:underline">Programs</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+      <span class:list={['chip self-start', style.bg, d.key === 'health' ? 'text-on-harvest-sun' : 'text-white']}>Program</span>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg">{d.title}</h1>
+      <p class="max-w-2xl text-body-lg text-on-deep-canopy/90">{d.summary}</p>
+    </div>
+  </section>
+
+  <div class="container-page grid grid-cols-1 gap-2xl py-3xl lg:grid-cols-12">
+    <div class="flex flex-col gap-3xl lg:col-span-8">
+      <!-- Challenge -->
+      <section class="flex flex-col gap-md">
+        <h2 class="h2">The challenge</h2>
+        <p class="text-body-lg">{d.challenge}</p>
+        <div class="prose-syjadd"><Content /></div>
+      </section>
+
+      <!-- Approach -->
+      <section class="flex flex-col gap-lg">
+        <h2 class="h2">Our approach</h2>
+        <ol class="grid grid-cols-1 gap-md sm:grid-cols-3">
+          {
+            d.approach.map((a, i) => (
+              <li class="card flex flex-col gap-sm p-lg">
+                <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', style.text]}>
+                  <Icon name={stepIcons[i] ?? 'check'} />
+                </div>
+                <h3 class="font-label text-title-md text-deep-canopy"><span class="sr-only">Step {i + 1}: </span>{a.title}</h3>
+                <p class="text-body-md text-stone-gray">{a.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- Activities -->
+      <section class="flex flex-col gap-md">
+        <h2 class="h2">What we do</h2>
+        <ul class="grid grid-cols-1 gap-sm sm:grid-cols-2">
+          {
+            d.activities.map((a) => (
+              <li class="flex items-start gap-sm rounded-md bg-linen p-md text-body-md">
+                <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-forest-green" />
+                {a}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Impact -->
+      {
+        d.stats.length > 0 && (
+          <section class="flex flex-col gap-md">
+            <h2 class="h2">Impact so far</h2>
+            <dl class="grid grid-cols-2 gap-md md:grid-cols-3">
+              {d.stats.map((s) => (
+                <div class="flex flex-col-reverse gap-xs rounded-lg bg-deep-canopy p-lg">
+                  <dt class="text-label-sm text-on-deep-canopy">{s.label}</dt>
+                  <dd class="font-display text-headline-md tabular-nums text-harvest-sun">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {!settings.impact.verified && <p class="text-label-sm text-stone-gray">Illustrative figures. Verified data coming soon.</p>}
+          </section>
+        )
+      }
+
+      <!-- Gallery -->
+      {
+        d.gallery.length > 0 && (
+          <section class="flex flex-col gap-md">
+            <h2 class="h2">From the field</h2>
+            <ul class="grid grid-cols-2 gap-md md:grid-cols-3">
+              {d.gallery.map((g) => (
+                <li class="aspect-square overflow-hidden rounded-lg bg-sage-mist">
+                  <img src={img(g.src)} alt={g.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+
+    <!-- Program donate box -->
+    <aside class="lg:col-span-4">
+      <div class="card sticky top-28 flex flex-col gap-md p-xl">
+        <div class:list={['h-1.5 w-16 rounded-full', style.bg]} aria-hidden="true"></div>
+        <h2 class="h3">Support {d.title.toLowerCase()}</h2>
+        <p class="text-body-md text-stone-gray">{d.donateLine}</p>
+        <div class="grid grid-cols-3 gap-sm">
+          {
+            amounts.map((a) => (
+              <a href={`/donate?amount=${a}&program=${program.id}`} class="flex min-h-[48px] items-center justify-center rounded-full border-2 border-pebble bg-sandstone-cream font-label text-label-lg text-deep-canopy transition-colors duration-state-change hover:border-forest-green hover:bg-sage-mist">
+                ${a}
+              </a>
+            ))
+          }
+        </div>
+        <a href={`/donate?program=${program.id}`} class="btn-primary w-full">
+          <Icon name="heart" class="h-5 w-5" /> Donate to this program
+        </a>
+        <p class="flex items-center gap-xs text-label-sm text-stone-gray"><Icon name="lock" class="h-4 w-4" /> Secure payment. We never store card details.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Other programs -->
+  <section class="section border-t border-pebble bg-linen">
+    <div class="container-page flex flex-col gap-xl">
+      <h2 class="h2">Other programs</h2>
+      <ul class="grid grid-cols-1 gap-md md:grid-cols-3">
+        {
+          others.map((p) => (
+            <li>
+              <a href={`/programs/${p.id}`} class="card card-hover flex h-full items-center gap-md p-lg">
+                <span class:list={['h-10 w-1.5 rounded-full', PROGRAM_STYLE[p.data.key].bg]} aria-hidden="true" />
+                <span class="flex-1 font-label text-label-lg text-deep-canopy">{p.data.title}</span>
+                <Icon name="arrow" class="h-5 w-5 text-forest-green" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

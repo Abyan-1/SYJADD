@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import VolunteerForm from '../../components/VolunteerForm.astro';
+import PartnerForm from '../../components/PartnerForm.astro';
+import VolunteerSteps from '../../components/VolunteerSteps.astro';
+import { settings } from '../../lib/site';
+
+const tabs = [
+  { key: 'volunteer', label: 'Volunteer', icon: 'users' },
+  { key: 'partner', label: 'Partner with us', icon: 'handshake' },
+  { key: 'fundraise', label: 'Fundraise for us', icon: 'gift' },
+] as const;
+---
+
+<BaseLayout title="Get Involved" description="Volunteer, partner or fundraise with SYJADD to bring clean water, sanitation and emergency relief to communities in Togo.">
+  <PageHero eyebrow="Join us" title="Get involved" intro="Give your time, your skills or your network. Every kind of support helps families across Togo." crumbs={[{ href: '/get-involved', label: 'Get Involved' }]}>
+    <div class="flex flex-wrap gap-md pt-sm">
+      <a href="/donate" class="btn-primary"><Icon name="heart" class="h-5 w-5" /> Donate</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-page flex flex-col gap-xl">
+      <div role="tablist" aria-label="Ways to get involved" class="flex gap-xs overflow-x-auto rounded-full border border-pebble bg-linen p-xs sm:self-start">
+        {
+          tabs.map((t, i) => (
+            <button
+              role="tab"
+              type="button"
+              id={`gtab-${t.key}`}
+              aria-controls={`gpanel-${t.key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-gtab={t.key}
+              class="flex min-h-[44px] shrink-0 items-center gap-sm rounded-full px-lg font-label text-label-lg text-forest-green transition-colors aria-selected:bg-forest-green aria-selected:text-on-forest-green"
+            >
+              <Icon name={t.icon} class="h-5 w-5" />{t.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Volunteer -->
+      <div role="tabpanel" id="gpanel-volunteer" aria-labelledby="gtab-volunteer" class="grid grid-cols-1 gap-2xl lg:grid-cols-12">
+        <div class="flex flex-col gap-lg lg:col-span-5">
+          <h2 class="h2">Volunteer</h2>
+          <p class="text-body-lg">We welcome local and international volunteers in health education, water engineering, logistics, communications and more.</p>
+          <VolunteerSteps />
+          <p class="text-body-md text-stone-gray">All volunteers follow our <a href="/safeguarding-policy" class="link">safeguarding policy</a>.</p>
+        </div>
+        <div class="lg:col-span-7"><VolunteerForm /></div>
+      </div>
+
+      <!-- Partner -->
+      <div role="tabpanel" id="gpanel-partner" aria-labelledby="gtab-partner" hidden class="grid grid-cols-1 gap-2xl lg:grid-cols-12">
+        <div class="flex flex-col gap-lg lg:col-span-5">
+          <h2 class="h2">Partner with us</h2>
+          <ul class="flex flex-col gap-md">
+            <li class="card p-lg"><h3 class="font-label text-title-md text-deep-canopy">Corporate</h3><p class="mt-xs text-body-md text-stone-gray">Fund a water point, match employee giving or offer in-kind expertise.</p></li>
+            <li class="card p-lg"><h3 class="font-label text-title-md text-deep-canopy">NGO</h3><p class="mt-xs text-body-md text-stone-gray">Co-deliver WASH and emergency programs with a trusted local partner.</p></li>
+            <li class="card p-lg"><h3 class="font-label text-title-md text-deep-canopy">Institutional</h3><p class="mt-xs text-body-md text-stone-gray">UN agencies, embassies and foundations: we report transparently on every grant.</p></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-7"><PartnerForm /></div>
+      </div>
+
+      <!-- Fundraise -->
+      <div role="tabpanel" id="gpanel-fundraise" aria-labelledby="gtab-fundraise" hidden class="grid grid-cols-1 gap-2xl lg:grid-cols-2">
+        <div class="flex flex-col gap-lg">
+          <h2 class="h2">Fundraise for us</h2>
+          <p class="text-body-lg">Run, cook, celebrate a birthday or organise an event at work or school, and ask friends to give to SYJADD.</p>
+          <ol class="flex flex-col gap-md text-body-md">
+            <li class="flex gap-md"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-mist font-label text-deep-canopy">1</span>Pick your idea and a target, for example $500 for a village water committee.</li>
+            <li class="flex gap-md"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-mist font-label text-deep-canopy">2</span>Email us and we will send you photos, stories and a fundraising toolkit.</li>
+            <li class="flex gap-md"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-mist font-label text-deep-canopy">3</span>Share your page and tell us how it went. We will thank every supporter.</li>
+          </ol>
+        </div>
+        <div class="card flex flex-col items-start gap-md self-start p-xl">
+          <Icon name="gift" class="h-10 w-10 text-terracotta-clay" />
+          <h3 class="h3">Start your fundraiser</h3>
+          <p class="text-body-md text-stone-gray">Write to us and we will help you plan it.</p>
+          <a href={`mailto:${settings.organization.donationEmail}?subject=I%20want%20to%20fundraise%20for%20SYJADD`} class="btn-green"><Icon name="mail" class="h-5 w-5" /> {settings.organization.donationEmail}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gtab]'));
+  const select = (tab: HTMLButtonElement, push = true) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    if (push) history.replaceState(null, '', `#${tab.dataset.gtab}`);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+  const initial = tabs.find((t) => `#${t.dataset.gtab}` === location.hash);
+  if (initial) select(initial, false);
+</script>

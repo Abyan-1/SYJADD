@@ -1,0 +1,30 @@
+---
+// → /api/volunteer → volunteers table (status starts as 'new').
+import Field from './Field.astro';
+import FormFooter from './FormFooter.astro';
+---
+
+<form data-form action="/api/volunteer" method="post" class="card relative flex flex-col gap-md p-lg md:p-xl" novalidate>
+  <h3 class="h3">Volunteer application</h3>
+  <div class="grid grid-cols-1 gap-md sm:grid-cols-2">
+    <Field name="full_name" label="Full name" required autocomplete="name" maxlength={120} />
+    <Field name="email" label="Email" type="email" required autocomplete="email" maxlength={200} />
+  </div>
+  <Field name="country" label="Country of residence" required autocomplete="country-name" maxlength={80} />
+  <Field name="skills" label="Skills and experience" type="textarea" rows={4} required maxlength={1000} hint="For example: water engineering, nursing, community mobilisation, communications, French or Ewe." />
+  <Field
+    name="availability"
+    label="Availability"
+    type="select"
+    required
+    options={[
+      { value: 'Remote, a few hours a week', label: 'Remote, a few hours a week' },
+      { value: 'In Togo, part-time', label: 'In Togo, part-time' },
+      { value: 'In Togo, full-time (1–3 months)', label: 'In Togo, full-time (1–3 months)' },
+      { value: 'In Togo, full-time (3+ months)', label: 'In Togo, full-time (3+ months)' },
+      { value: 'Emergency deployments only', label: 'Emergency deployments only' },
+    ]}
+  />
+  <Field name="message" label="Anything else we should know?" type="textarea" rows={3} maxlength={3000} />
+  <FormFooter submitLabel="Send application" />
+</form>

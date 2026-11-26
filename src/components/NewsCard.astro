@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, NEWS_CATEGORY_STYLE } from '../lib/site';
+import { img } from '../lib/images';
+
+interface Props {
+  post: CollectionEntry<'news'>;
+  large?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, large = false, headingLevel = 'h3' } = Astro.props;
+const { title, date, category, excerpt, image, imageAlt } = post.data;
+const H = headingLevel;
+---
+
+<article
+  data-category={category}
+  class:list={[
+    'card card-hover group relative flex h-full flex-col overflow-hidden',
+    large && 'md:grid md:grid-cols-2',
+  ]}
+>
+  <div class:list={['overflow-hidden bg-sage-mist', large ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]']}>
+    {image && <img src={img(image)} alt={imageAlt} loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-surface-enter group-hover:scale-[1.02]" />}
+  </div>
+  <div class:list={['flex flex-1 flex-col gap-md', large ? 'p-lg md:p-2xl md:justify-center' : 'p-lg']}>
+    <div class="flex flex-wrap items-center justify-between gap-sm">
+      <span class:list={['chip', NEWS_CATEGORY_STYLE[category]]}>{category}</span>
+      <time datetime={date.toISOString().slice(0, 10)} class="text-label-sm text-stone-gray">{formatDate(date)}</time>
+    </div>
+    <H class:list={['font-headline text-deep-canopy', large ? 'text-headline-sm md:text-headline-md' : 'text-headline-sm']}>
+      <a href={`/news/${post.id}`} class="after:absolute after:inset-0 hover:text-forest-green">{title}</a>
+    </H>
+    {(large || excerpt) && <p class:list={['text-body-md text-stone-gray', !large && 'line-clamp-3']}>{excerpt}</p>}
+  </div>
+</article>

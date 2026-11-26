@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# SECRETS — never commit these. Real values live only in:
+#   * your local .env (for `npm run dev`)
+#   * Vercel → Project → Settings → Environment Variables (production)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+*.secret
+*secret*.json
+*credentials*.json
+service-account*.json
+supabase/.temp/
+supabase/.branches/
+.vercel/
+.netrc
+.npmrc
+
+# Database dumps / exports may contain donor and volunteer personal data
+*.dump
+*.sql.gz
+*.backup
+db/exports/
+db/backups/
+*.csv
+
+# Build output & dependencies
+node_modules/
+dist/
+.astro/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/

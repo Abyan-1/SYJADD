@@ -1,0 +1,37 @@
+---
+// Result page for form posts when JavaScript is unavailable.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Thank you" description="Your message has been received." noindex>
+  <section class="section">
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-lg px-lg text-center">
+      <div id="ty-icon" class="flex h-16 w-16 items-center justify-center rounded-full bg-sage-mist text-forest-green"><Icon name="check" class="h-8 w-8" /></div>
+      <h1 id="ty-title" class="h2">Thank you</h1>
+      <p id="ty-message" class="text-body-lg">We have received your message.</p>
+      <div id="ty-actions" class="flex flex-wrap justify-center gap-md">
+        <a href="/" class="btn-secondary">Back to home</a>
+        <a href="/news" class="btn-green">Read our news</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  const error = p.get('error');
+  const msg = p.get('m');
+  if (error) {
+    document.getElementById('ty-title')!.textContent = 'Something needs your attention';
+    document.getElementById('ty-message')!.textContent = error;
+    document.getElementById('ty-icon')!.className = 'flex h-16 w-16 items-center justify-center rounded-full bg-ember-red/10 text-ember-red';
+    const back = document.createElement('button');
+    back.className = 'btn-primary';
+    back.textContent = 'Go back to the form';
+    back.onclick = () => history.back();
+    document.getElementById('ty-actions')!.prepend(back);
+  } else if (msg) {
+    document.getElementById('ty-message')!.textContent = msg;
+  }
+</script>

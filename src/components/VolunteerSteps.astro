@@ -1,0 +1,19 @@
+---
+const steps = [
+  { title: 'Apply', text: 'Fill in the short form below. It takes about 3 minutes.' },
+  { title: 'Interview', text: 'We contact you within 2 weeks for a call to match your skills to a role.' },
+  { title: 'Join the field', text: 'After safeguarding training, you join a team remotely or in Togo.' },
+];
+---
+
+<ol class="grid grid-cols-1 gap-md sm:grid-cols-3">
+  {
+    steps.map((s, i) => (
+      <li class="flex flex-col gap-sm rounded-lg border border-pebble bg-sandstone-cream p-lg">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-green font-headline text-title-md text-on-forest-green" aria-hidden="true">{i + 1}</span>
+        <h3 class="font-label text-title-md text-deep-canopy"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+        <p class="text-body-md text-stone-gray">{s.text}</p>
+      </li>
+    ))
+  }
+</ol>

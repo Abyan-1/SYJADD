@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PartnerForm from '../../components/PartnerForm.astro';
+import Icon from '../../components/Icon.astro';
+
+const types = [
+  { icon: 'home', title: 'Corporate', text: 'Fund a water point, match employee giving or share in-kind expertise.' },
+  { icon: 'users', title: 'NGO', text: 'Co-deliver WASH and emergency programs with a trusted local partner.' },
+  { icon: 'shield', title: 'Institutional', text: 'UN agencies, embassies and foundations: transparent reporting on every grant.' },
+] as const;
+---
+
+<BaseLayout title="Partner with us" description="Partner with SYJADD as a company, NGO or institution to expand clean water, sanitation and emergency relief in Togo.">
+  <PageHero
+    eyebrow="Get involved"
+    title="Partner with us"
+    intro="Together we can reach more villages, faster, with solutions communities own."
+    crumbs={[{ href: '/get-involved', label: 'Get Involved' }, { href: '/get-involved/partner', label: 'Partner' }]}
+  />
+  <section class="section">
+    <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
+      <ul class="flex flex-col gap-md lg:col-span-5">
+        {
+          types.map((t) => (
+            <li class="card flex gap-md p-lg">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage-mist text-forest-green"><Icon name={t.icon} /></div>
+              <div>
+                <h2 class="font-label text-title-md text-deep-canopy">{t.title}</h2>
+                <p class="mt-xs text-body-md text-stone-gray">{t.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="lg:col-span-7"><PartnerForm /></div>
+    </div>
+  </section>
+</BaseLayout>

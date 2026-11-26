@@ -1,0 +1,26 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { settings } from '../lib/site';
+---
+
+<LegalLayout title="Safeguarding policy" description="How SYJADD protects children and vulnerable adults in all our work." path="/safeguarding-policy" updated="November 26, 2026">
+  <p>SYJADD is committed to protecting children and vulnerable adults from harm, abuse and exploitation in everything we do. This policy applies to staff, board members, volunteers, partners and visitors.</p>
+  <h2>Our commitments</h2>
+  <ul>
+    <li>Zero tolerance of sexual exploitation, abuse and harassment.</li>
+    <li>Safe recruitment, including references and background checks where possible.</li>
+    <li>Safeguarding training for every staff member and volunteer before field work.</li>
+    <li>Informed consent before taking or publishing any photo or story, and no images that undermine dignity.</li>
+    <li>Never sharing personal details of children in our communications.</li>
+  </ul>
+  <h2>Code of conduct</h2>
+  <p>Everyone representing SYJADD must treat people with respect, never exchange help for any favour, and never be alone with a child in a private setting.</p>
+  <h2>Reporting a concern</h2>
+  <p>
+    If you have a concern, report it confidentially to our safeguarding focal point at
+    <a href={`mailto:${settings.organization.email}?subject=Safeguarding%20concern`}>{settings.organization.email}</a> (subject "Safeguarding concern"). All reports are taken
+    seriously, handled confidentially and followed up. If someone is in immediate danger, contact local police or emergency services first.
+  </p>
+  <h2>Review</h2>
+  <p>This policy is reviewed every year by the SYJADD board.</p>
+</LegalLayout>

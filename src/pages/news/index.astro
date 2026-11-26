@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
+import { NEWS_CATEGORIES } from '../../content.config';
+
+const posts = (await getCollection('news', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+const PAGE_SIZE = 9;
+---
+
+<BaseLayout title="News" description="Emergency updates, field stories and news from SYJADD's water, sanitation and health programs in Togo.">
+  <PageHero eyebrow="Updates" title="News & stories" intro="Emergency updates within 48 hours, plus stories from communities and our field teams." crumbs={[{ href: '/news', label: 'News' }]} />
+
+  <section class="section pt-2xl">
+    <div class="container-page flex flex-col gap-xl">
+      <div class="flex flex-wrap gap-sm" role="group" aria-label="Filter by category">
+        {
+          ['All', ...NEWS_CATEGORIES].map((c, i) => (
+            <button
+              type="button"
+              data-filter={c}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="min-h-[44px] rounded-full border border-pebble bg-linen px-lg font-label text-label-sm text-charcoal-bark transition-colors hover:border-forest-green aria-pressed:border-forest-green aria-pressed:bg-forest-green aria-pressed:text-on-forest-green"
+            >
+              {c}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        posts.length === 0 ? (
+          <p class="lead">No news yet. Check back soon.</p>
+        ) : (
+          <>
+            {featured && (
+              <div data-item data-category={featured.data.category}>
+                <NewsCard post={featured} large headingLevel="h2" />
+              </div>
+            )}
+            <ul class="grid grid-cols-1 gap-lg md:grid-cols-2 lg:grid-cols-3" id="news-grid">
+              {rest.map((post) => (
+                <li data-item data-category={post.data.category}>
+                  <NewsCard post={post} headingLevel="h2" />
+                </li>
+              ))}
+            </ul>
+            <p id="news-empty" class="lead" hidden>No articles in this category yet.</p>
+            <div class="flex justify-center">
+              <button id="news-more" type="button" class="btn-secondary" hidden>Load more</button>
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>
+
+<script define:vars={{ PAGE_SIZE }}>
+  const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+  const items = Array.from(document.querySelectorAll('[data-item]'));
+  const empty = document.getElementById('news-empty');
+  const more = document.getElementById('news-more');
+  let current = 'All';
+  let limit = PAGE_SIZE + 1; // +1 for the featured card
+
+  function render() {
+    const matching = items.filter((el) => current === 'All' || el.dataset.category === current);
+    items.forEach((el) => (el.hidden = true));
+    matching.slice(0, limit).forEach((el) => (el.hidden = false));
+    if (empty) empty.hidden = matching.length > 0;
+    if (more) more.hidden = matching.length <= limit;
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      current = b.dataset.filter;
+      limit = PAGE_SIZE + 1;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const url = new URL(location.href);
+      if (current === 'All') url.searchParams.delete('category');
+      else url.searchParams.set('category', current);
+      history.replaceState(null, '', url);
+      render();
+    }),
+  );
+  more?.addEventListener('click', () => {
+    limit += PAGE_SIZE;
+    render();
+  });
+
+  const q = new URLSearchParams(location.search).get('category');
+  const initial = buttons.find((b) => b.dataset.filter === q);
+  if (initial) initial.click();
+  else render();
+</script>

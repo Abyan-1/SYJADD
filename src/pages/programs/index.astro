@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { PROGRAM_STYLE } from '../../lib/site';
+import { img } from '../../lib/images';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+
+const modes = {
+  emergency: {
+    title: 'Emergency response',
+    text: 'When floods or outbreaks strike, we move within 24–48 hours: safe drinking water, purification tablets, hygiene kits and basic health support, coordinated with local authorities.',
+    points: ['Rapid needs assessment with village leaders', 'Water trucking and purification', 'Hygiene kits and disease prevention', 'Public update within 48 hours'],
+  },
+  longterm: {
+    title: 'Long-term solutions',
+    text: 'After the emergency, we stay. Boreholes, latrines and trained local committees make sure families keep safe water and good health for years.',
+    points: ['Boreholes and pump repair networks', 'School and community latrines', 'Water committees and local technicians', 'Regular water quality testing'],
+  },
+};
+---
+
+<BaseLayout title="Programs" description="SYJADD's four programs: emergency relief, clean water, sanitation & hygiene and community health across Togo.">
+  <PageHero eyebrow="Our work" title="Programs" intro="Four connected programs that protect health today and build resilience for tomorrow." crumbs={[{ href: '/programs', label: 'Programs' }]} />
+
+  <section class="section">
+    <div class="container-page grid grid-cols-1 gap-lg md:grid-cols-2">
+      {
+        programs.map((p) => {
+          const style = PROGRAM_STYLE[p.data.key];
+          return (
+            <article class="card card-hover group relative flex flex-col overflow-hidden">
+              <div class:list={['h-1.5 w-full', style.bg]} aria-hidden="true" />
+              <div class="aspect-[16/9] overflow-hidden bg-sage-mist">
+                {p.data.image && <img src={img(p.data.image)} alt={p.data.imageAlt} loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-surface-enter group-hover:scale-[1.02]" />}
+              </div>
+              <div class="flex flex-1 flex-col gap-md p-xl">
+                <h2 class="h3 md:text-headline-md">{p.data.title}</h2>
+                <p class="text-body-md text-stone-gray">{p.data.summary}</p>
+                <p class="flex items-baseline gap-sm">
+                  <span class:list={['font-display text-headline-md tabular-nums', p.data.key === 'health' ? 'text-deep-canopy' : style.text]}>{p.data.keyStat.value}</span>
+                  <span class="text-label-sm text-stone-gray">{p.data.keyStat.label}</span>
+                </p>
+                <a href={`/programs/${p.id}`} class="btn-secondary mt-auto self-start after:absolute after:inset-0">
+                  Explore program <Icon name="arrow" class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Emergency vs long-term toggle (PRD §4, harvestnaturefarm pattern) -->
+  <section class="section border-y border-pebble bg-sage-mist">
+    <div class="container-page flex flex-col gap-xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">From first response to lasting change</h2>
+        <p class="text-body-lg text-deep-canopy/90">Our work moves between two modes. Choose one to see how it works.</p>
+      </div>
+      <div role="tablist" aria-label="Type of response" class="inline-flex w-full max-w-md rounded-full border border-forest-green/30 bg-linen p-xs sm:w-auto">
+        {
+          Object.entries(modes).map(([key, m], i) => (
+            <button
+              role="tab"
+              id={`tab-${key}`}
+              aria-controls={`panel-${key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-tab
+              class="min-h-[44px] flex-1 rounded-full px-lg font-label text-label-lg text-forest-green transition-colors duration-state-change aria-selected:bg-forest-green aria-selected:text-on-forest-green"
+            >
+              {m.title}
+            </button>
+          ))
+        }
+      </div>
+      {
+        Object.entries(modes).map(([key, m], i) => (
+          <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} hidden={i !== 0} class="card grid grid-cols-1 gap-xl p-xl md:grid-cols-2 md:p-2xl">
+            <div class="flex flex-col gap-md">
+              <h3 class="h3 md:text-headline-md">{m.title}</h3>
+              <p class="text-body-lg">{m.text}</p>
+            </div>
+            <ul class="flex flex-col gap-md">
+              {m.points.map((pt) => (
+                <li class="flex items-start gap-sm text-body-md">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-mist text-forest-green"><Icon name="check" class="h-4 w-4" /></span>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<script>
+  // Accessible tabs: click + arrow keys.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sandstone-cream font-body text-body-md text-charcoal-bark antialiased md:text-body-lg;
+  }
+  /* `hidden` must win over display utilities like `flex` (tabs, filters, errors). */
+  [hidden] {
+    display: none !important;
+  }
+  ::selection {
+    @apply bg-sage-mist text-deep-canopy;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-forest-green;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-lg md:px-xl;
+  }
+  .section {
+    @apply py-3xl md:py-section;
+  }
+  .h1 { @apply font-display text-display-lg-mobile text-deep-canopy md:text-display-lg; }
+  .h2 { @apply font-headline text-headline-lg-mobile text-deep-canopy md:text-headline-lg; }
+  .h3 { @apply font-headline text-headline-sm text-deep-canopy; }
+  .lead { @apply text-body-lg text-stone-gray; }
+  .eyebrow { @apply font-label text-label-sm uppercase tracking-wider text-forest-green; }
+
+  /* Buttons: pill, min 44px touch target (WCAG / PRD §9) */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-sm rounded-full px-lg py-sm font-label text-label-lg
+      transition duration-state-change ease-state-change hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary { @apply btn bg-terracotta-clay text-on-terracotta-clay hover:bg-[#954a23] focus-visible:outline-terracotta-clay; }
+  .btn-secondary { @apply btn border-2 border-forest-green bg-linen text-forest-green hover:bg-forest-green hover:text-on-forest-green; }
+  .btn-green { @apply btn bg-forest-green text-on-forest-green hover:bg-deep-canopy; }
+  .btn-sun { @apply btn bg-harvest-sun text-on-harvest-sun hover:bg-[#d99f35]; }
+
+  .card { @apply rounded-lg border border-pebble bg-linen shadow-soft; }
+  .card-hover { @apply transition duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-forest-green/40 hover:shadow-soft-lg; }
+
+  .chip { @apply inline-flex items-center rounded-full px-md py-xs font-label text-label-sm; }
+
+  .link { @apply font-label text-label-lg text-forest-green underline-offset-4 hover:text-deep-canopy hover:underline; }
+
+  /* Forms */
+  .field { @apply flex flex-col gap-xs; }
+  .label { @apply font-label text-label-lg text-deep-canopy; }
+  .hint { @apply text-label-sm text-stone-gray; }
+  .input {
+    @apply min-h-[48px] w-full rounded-md border border-pebble bg-white/70 px-md py-sm font-body text-body-md text-charcoal-bark
+      placeholder:text-stone-gray/80 focus:border-forest-green focus:ring-2 focus:ring-forest-green/25;
+  }
+  .input[aria-invalid='true'] { @apply border-ember-red focus:ring-ember-red/25; }
+  .error-text { @apply text-label-sm text-ember-red; }
+  .checkbox { @apply mt-1 h-5 w-5 shrink-0 rounded border-pebble text-forest-green focus:ring-forest-green/30; }
+
+  /* Long-form text (news articles, legal pages) */
+  .prose-syjadd { @apply max-w-article text-body-lg; }
+  .prose-syjadd > * + * { @apply mt-md; }
+  .prose-syjadd h2 { @apply mt-2xl font-headline text-headline-sm text-deep-canopy md:text-headline-md; }
+  .prose-syjadd h3 { @apply mt-xl font-headline text-headline-sm text-deep-canopy; }
+  .prose-syjadd a { @apply text-forest-green underline underline-offset-4 hover:text-deep-canopy; }
+  .prose-syjadd ul { @apply list-disc space-y-xs pl-lg; }
+  .prose-syjadd ol { @apply list-decimal space-y-xs pl-lg; }
+  .prose-syjadd em { @apply text-stone-gray; }
+  .prose-syjadd strong { @apply font-semibold text-deep-canopy; }
+}
+
+@layer utilities {
+  .sr-only-focusable:not(:focus) { @apply sr-only; }
+}

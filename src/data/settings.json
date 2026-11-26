@@ -1,0 +1,103 @@
+{
+  "organization": {
+    "name": "SYJADD",
+    "tagline": "Clean water. Healthy lives. Help when it matters most.",
+    "mission": "A Togolese nonprofit advancing safe water, dignified sanitation and timely emergency relief across all five regions of Togo.",
+    "address": "Boulevard du 13 Janvier, Quartier Tokoin, Lomé, Togo",
+    "email": "info@syhadd.com",
+    "donationEmail": "donate@syhadd.com",
+    "volunteerEmail": "volunteer@syhadd.com",
+    "phone": "",
+    "whatsapp": "",
+    "registrationNumber": "",
+    "foundedYear": "",
+    "officeHours": "Monday – Friday, 8:00 – 17:00 (GMT)",
+    "mapQuery": "Boulevard du 13 Janvier, Tokoin, Lomé, Togo"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "x": ""
+  },
+  "emergencyBanner": {
+    "enabled": false,
+    "message": "Flood response in Maritime region: we are delivering safe water and hygiene kits.",
+    "linkText": "Read the update",
+    "linkUrl": "/news"
+  },
+  "impact": {
+    "verified": false,
+    "stats": [
+      {
+        "value": "148,400+",
+        "label": "People reached"
+      },
+      {
+        "value": "312",
+        "label": "Water points built"
+      },
+      {
+        "value": "46",
+        "label": "Emergency responses"
+      },
+      {
+        "value": "28,900",
+        "label": "Hygiene kits delivered"
+      }
+    ]
+  },
+  "donation": {
+    "currency": "USD",
+    "amounts": [
+      25,
+      50,
+      100
+    ],
+    "impactExamples": [
+      {
+        "amount": 25,
+        "text": "provides hygiene kits for two families during an emergency"
+      },
+      {
+        "amount": 50,
+        "text": "helps provide clean water to a family for a year"
+      },
+      {
+        "amount": 100,
+        "text": "funds water quality testing for a whole village well"
+      }
+    ],
+    "bankTransfer": {
+      "bankName": "",
+      "accountName": "SYJADD",
+      "iban": "",
+      "swift": ""
+    },
+    "mobileMoney": [
+      {
+        "provider": "T-Money",
+        "number": ""
+      },
+      {
+        "provider": "Flooz / Moov Money",
+        "number": ""
+      }
+    ]
+  },
+  "story": {
+    "quote": "Before the solar well opened in our village, my daughters walked an hour before dawn every morning. Today they fill our jars in five minutes and arrive at school rested and on time.",
+    "name": "Afiwa Mensah",
+    "role": "Water Committee Treasurer, Plateaux Region",
+    "image": "placeholder:story",
+    "imageAlt": "Portrait of a woman smiling beside her village's clean water tap in the Plateaux region of Togo",
+    "placeholder": true
+  },
+  "heroImage": "placeholder:well",
+  "reports": [
+    {
+      "title": "Annual report 2025",
+      "url": ""
+    }
+  ]
+}

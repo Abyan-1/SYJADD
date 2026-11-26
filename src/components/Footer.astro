@@ -1,0 +1,80 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { LEGAL_NAV, NAV, settings } from '../lib/site';
+
+const org = settings.organization;
+const social = Object.entries(settings.social).filter(([, url]) => url) as [
+  'facebook' | 'instagram' | 'linkedin' | 'x',
+  string,
+][];
+const year = new Date().getFullYear();
+const programs = [
+  { href: '/programs/emergency-relief', label: 'Emergency relief' },
+  { href: '/programs/clean-water', label: 'Clean water' },
+  { href: '/programs/sanitation-hygiene', label: 'Sanitation & hygiene' },
+  { href: '/programs/community-health', label: 'Community health' },
+];
+---
+
+<footer class="bg-deep-canopy pb-24 pt-3xl text-on-deep-canopy lg:pb-3xl">
+  <div class="container-page flex flex-col gap-2xl">
+    <div class="grid grid-cols-1 gap-xl md:grid-cols-12">
+      <div class="flex flex-col gap-md md:col-span-4">
+        <Logo variant="dark" />
+        <p class="max-w-sm text-body-md text-on-deep-canopy/85">{org.mission}</p>
+        {
+          social.length > 0 && (
+            <div class="flex items-center gap-sm pt-xs">
+              {social.map(([name, url]) => (
+                <a
+                  href={url}
+                  aria-label={`SYJADD on ${name}`}
+                  rel="noopener"
+                  target="_blank"
+                  class="flex h-11 w-11 items-center justify-center rounded-full bg-forest-green transition-opacity duration-state-change hover:opacity-90"
+                >
+                  <Icon name={name} class="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <div class="flex flex-col gap-md md:col-span-2">
+        <h2 class="font-label text-label-lg">Explore</h2>
+        <ul class="flex flex-col gap-sm text-body-md">
+          {NAV.map((item) => <li><a href={item.href} class="text-on-deep-canopy/85 hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-md md:col-span-3">
+        <h2 class="font-label text-label-lg">Programs</h2>
+        <ul class="flex flex-col gap-sm text-body-md">
+          {programs.map((item) => <li><a href={item.href} class="text-on-deep-canopy/85 hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-md md:col-span-3">
+        <h2 class="font-label text-label-lg">Contact</h2>
+        <address class="flex flex-col gap-sm text-body-md not-italic text-on-deep-canopy/85">
+          <span class="flex gap-sm"><Icon name="pin" class="mt-1 h-5 w-5 shrink-0" />{org.address}</span>
+          <a href={`mailto:${org.email}`} class="flex gap-sm hover:text-on-deep-canopy"><Icon name="mail" class="mt-1 h-5 w-5 shrink-0" />{org.email}</a>
+          {org.phone && <a href={`tel:${org.phone.replace(/\s/g, '')}`} class="flex gap-sm tabular-nums hover:text-on-deep-canopy"><Icon name="phone" class="mt-1 h-5 w-5 shrink-0" />{org.phone}</a>}
+          {org.whatsapp && <a href={`https://wa.me/${org.whatsapp.replace(/\D/g, '')}`} class="flex gap-sm hover:text-on-deep-canopy"><Icon name="whatsapp" class="mt-1 h-5 w-5 shrink-0" />WhatsApp</a>}
+        </address>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-md border-t border-on-deep-canopy/20 pt-lg text-label-sm text-on-deep-canopy/80 md:flex-row md:items-center md:justify-between">
+      <p>
+        © {year} SYJADD. All rights reserved.
+        {org.registrationNumber && <span class="block md:inline md:before:mx-sm md:before:content-['·']">Registered NGO in Togo, no. {org.registrationNumber}</span>}
+      </p>
+      <ul class="flex flex-wrap gap-x-lg gap-y-xs">
+        {LEGAL_NAV.map((item) => <li><a href={item.href} class="hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>

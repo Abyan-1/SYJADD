@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  updated: string;
+}
+const { title, description, path, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero title={title} crumbs={[{ href: path, label: title }]}>
+    <p class="text-label-sm text-deep-canopy/80">Last updated: {updated}</p>
+  </PageHero>
+  <section class="section">
+    <div class="container-page">
+      <p class="mb-xl max-w-article rounded-md border border-harvest-sun/60 bg-harvest-sun/10 px-md py-sm text-body-md text-deep-canopy">
+        Draft template. SYJADD must review this text, ideally with a legal adviser in Togo, before launch.
+      </p>
+      <div class="prose-syjadd">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

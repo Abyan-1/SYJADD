@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Field from '../components/Field.astro';
+import FormFooter from '../components/FormFooter.astro';
+import { settings } from '../lib/site';
+
+const org = settings.organization;
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(org.mapQuery)}&z=15&output=embed`;
+---
+
+<BaseLayout title="Contact" description="Contact SYJADD in Lomé, Togo: address, email, phone and contact form for general, donation, volunteer, partnership and media enquiries.">
+  <PageHero eyebrow="Talk to us" title="Contact SYJADD" intro="We reply to every message within 3 working days." crumbs={[{ href: '/contact', label: 'Contact' }]} />
+
+  <section class="section">
+    <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
+      <!-- Details -->
+      <div class="flex flex-col gap-lg lg:col-span-5">
+        <ul class="flex flex-col gap-md">
+          <li class="card flex gap-md p-lg">
+            <Icon name="pin" class="h-6 w-6 shrink-0 text-forest-green" />
+            <div><h2 class="font-label text-label-lg text-deep-canopy">Office</h2><address class="mt-xs text-body-md not-italic text-stone-gray">{org.address}</address></div>
+          </li>
+          <li class="card flex gap-md p-lg">
+            <Icon name="mail" class="h-6 w-6 shrink-0 text-forest-green" />
+            <div>
+              <h2 class="font-label text-label-lg text-deep-canopy">Email</h2>
+              <a href={`mailto:${org.email}`} class="link mt-xs block !font-body !font-normal">{org.email}</a>
+              <p class="mt-xs text-label-sm text-stone-gray">Donations: <a href={`mailto:${org.donationEmail}`} class="underline">{org.donationEmail}</a> · Volunteers: <a href={`mailto:${org.volunteerEmail}`} class="underline">{org.volunteerEmail}</a></p>
+            </div>
+          </li>
+          {
+            (org.phone || org.whatsapp) && (
+              <li class="card flex gap-md p-lg">
+                <Icon name="phone" class="h-6 w-6 shrink-0 text-forest-green" />
+                <div>
+                  <h2 class="font-label text-label-lg text-deep-canopy">Phone & WhatsApp</h2>
+                  {org.phone && <a href={`tel:${org.phone.replace(/\s/g, '')}`} class="link mt-xs block tabular-nums">{org.phone}</a>}
+                  {org.whatsapp && <a href={`https://wa.me/${org.whatsapp.replace(/\D/g, '')}`} class="link mt-xs block">Message us on WhatsApp</a>}
+                </div>
+              </li>
+            )
+          }
+          <li class="card flex gap-md p-lg">
+            <Icon name="clock" class="h-6 w-6 shrink-0 text-forest-green" />
+            <div><h2 class="font-label text-label-lg text-deep-canopy">Office hours</h2><p class="mt-xs text-body-md text-stone-gray">{org.officeHours}</p></div>
+          </li>
+        </ul>
+        <iframe
+          title="Map of the SYJADD office in Lomé"
+          src={mapSrc}
+          class="aspect-[4/3] w-full rounded-lg border border-pebble"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Form -->
+      <div class="flex flex-col gap-lg lg:col-span-7">
+        <div class="flex gap-md rounded-lg border-2 border-ember-red/70 bg-ember-red/5 p-md" role="note">
+          <Icon name="alert" class="h-6 w-6 shrink-0 text-ember-red" />
+          <p class="text-body-md text-charcoal-bark">
+            <strong class="text-ember-red">For medical emergencies,</strong> please contact the nearest health facility or call local emergency services. This form is not monitored around the clock.
+          </p>
+        </div>
+
+        <form data-form action="/api/contact" method="post" class="card relative flex flex-col gap-md p-lg md:p-xl" novalidate>
+          <h2 class="h3">Send us a message</h2>
+          <div class="grid grid-cols-1 gap-md sm:grid-cols-2">
+            <Field name="full_name" label="Name" required autocomplete="name" maxlength={120} />
+            <Field name="email" label="Email" type="email" required autocomplete="email" maxlength={200} />
+          </div>
+          <Field
+            name="topic"
+            label="Topic"
+            type="select"
+            required
+            options={[
+              { value: 'general', label: 'General' },
+              { value: 'donation', label: 'Donation' },
+              { value: 'volunteer', label: 'Volunteer' },
+              { value: 'partnership', label: 'Partnership' },
+              { value: 'media', label: 'Media' },
+            ]}
+          />
+          <Field name="message" label="Message" type="textarea" rows={6} required maxlength={5000} />
+          <FormFooter submitLabel="Send message" />
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

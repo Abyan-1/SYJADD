@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import team from '../data/team.json';
+import { settings } from '../lib/site';
+
+const values = [
+  { icon: 'heart', title: 'Dignity', text: 'We show communities as they are: strong, capable and in charge of their future.' },
+  { icon: 'sprout', title: 'Sustainability', text: 'We build systems that keep working long after a project ends.' },
+  { icon: 'scale', title: 'Accountability', text: 'We report openly to communities, donors and partners on every franc spent.' },
+  { icon: 'users', title: 'Community ownership', text: 'Local committees decide, manage and maintain what we build together.' },
+] as const;
+
+const reports = settings.reports.filter((r) => r.url);
+---
+
+<BaseLayout title="About" description="Learn about SYJADD's mission, vision, values, story, team and how we stay transparent and accountable.">
+  <PageHero eyebrow="Who we are" title="About SYJADD" intro="A Togolese nonprofit working with communities for safe water, dignified sanitation and timely help when crises strike." crumbs={[{ href: '/about', label: 'About' }]} />
+
+  <!-- Mission & vision -->
+  <section class="section">
+    <div class="container-page grid grid-cols-1 gap-lg md:grid-cols-2">
+      <article class="card flex flex-col gap-md p-xl md:p-2xl">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist text-forest-green"><Icon name="compass" /></div>
+        <h2 class="h3">Our mission</h2>
+        <p class="text-body-lg">To deliver emergency relief, safe water, sanitation and community health services to families across Togo, working hand in hand with local communities.</p>
+      </article>
+      <article class="card flex flex-col gap-md p-xl md:p-2xl">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist text-lagoon-teal"><Icon name="drop" /></div>
+        <h2 class="h3">Our vision</h2>
+        <p class="text-body-lg">A Togo where every family has reliable clean water, safe sanitation and the support they need to recover from emergencies.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section border-y border-pebble bg-linen">
+    <div class="container-page flex flex-col gap-2xl">
+      <h2 class="h2">Our core values</h2>
+      <ul class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <li class="flex flex-col gap-md rounded-lg border border-pebble bg-sandstone-cream p-lg">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-forest-green text-on-forest-green"><Icon name={v.icon} /></div>
+              <h3 class="h3">{v.title}</h3>
+              <p class="text-body-md text-stone-gray">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Story timeline -->
+  <section class="section">
+    <div class="container-page grid grid-cols-1 gap-2xl lg:grid-cols-12">
+      <div class="flex flex-col gap-md lg:col-span-4">
+        <h2 class="h2">Our story</h2>
+        <p class="lead">Rooted in Lomé, growing with communities across all five regions of Togo.</p>
+      </div>
+      <ol class="relative flex flex-col gap-xl border-l-2 border-sage-mist pl-xl lg:col-span-8">
+        {
+          team.timeline.map((t) => (
+            <li class="relative">
+              <span class="absolute -left-[calc(2rem+7px)] top-1.5 h-3 w-3 rounded-full bg-forest-green ring-4 ring-sandstone-cream" aria-hidden="true" />
+              <p class="font-label text-label-sm text-forest-green">{t.year}</p>
+              <h3 class="h3 mt-xs">{t.title}</h3>
+              <p class="mt-xs text-body-md text-stone-gray">{t.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section border-y border-pebble bg-sage-mist">
+    <div class="container-page flex flex-col gap-2xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">Our team & board</h2>
+        <p class="text-body-lg text-deep-canopy/90">Togolese professionals in water engineering, public health and community development.</p>
+      </div>
+      <ul class="grid grid-cols-2 gap-md md:grid-cols-3 md:gap-lg">
+        {
+          team.members.map((m) => (
+            <li class="card overflow-hidden">
+              <div class="flex aspect-square items-center justify-center bg-pebble/50 text-forest-green">
+                {m.photo ? <img src={m.photo} alt={`Portrait of ${m.name}`} loading="lazy" class="h-full w-full object-cover" /> : <Icon name="users" class="h-12 w-12 opacity-50" />}
+              </div>
+              <div class="flex flex-col gap-xs p-md">
+                <h3 class="font-label text-label-lg text-deep-canopy">{m.name}</h3>
+                <p class="text-label-sm text-stone-gray">{m.role}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="section">
+    <div class="container-page flex flex-col gap-lg">
+      <h2 class="h2">Partners</h2>
+      {
+        team.partners.length > 0 ? (
+          <ul class="flex flex-wrap items-center gap-xl">
+            {(team.partners as { name: string; logo: string; url?: string }[]).map((p) => (
+              <li><a href={p.url} rel="noopener"><img src={p.logo} alt={p.name} class="h-12 w-auto opacity-80 grayscale hover:opacity-100 hover:grayscale-0" loading="lazy" /></a></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="lead max-w-2xl">We work alongside local authorities, health centres and community organisations. Partner logos will appear here. <a href="/get-involved/partner" class="link">Become a partner</a>.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Transparency -->
+  <section id="transparency" class="section border-t border-pebble bg-linen">
+    <div class="container-page grid grid-cols-1 items-center gap-2xl lg:grid-cols-2">
+      <div class="flex flex-col gap-md">
+        <h2 class="h2">Transparency</h2>
+        <p class="text-body-lg">We publish our annual reports and policies so that donors, partners and communities can see how we work and how funds are used.</p>
+        {settings.organization.registrationNumber && <p class="text-body-md text-stone-gray">Registered NGO in Togo, no. {settings.organization.registrationNumber}</p>}
+      </div>
+      <div class="flex flex-col gap-md">
+        {
+          reports.length > 0 ? (
+            reports.map((r) => (
+              <a href={r.url} class="card card-hover flex items-center gap-md p-lg" download>
+                <Icon name="file" class="h-8 w-8 text-forest-green" />
+                <span class="flex-1 font-label text-label-lg text-deep-canopy">{r.title} (PDF)</span>
+                <Icon name="download" class="h-5 w-5 text-forest-green" />
+              </a>
+            ))
+          ) : (
+            <div class="card flex items-center gap-md p-lg">
+              <Icon name="file" class="h-8 w-8 text-stone-gray" />
+              <span class="flex-1 text-body-md text-stone-gray">Annual report — coming soon</span>
+            </div>
+          )
+        }
+        <a href="/safeguarding-policy" class="card card-hover flex items-center gap-md p-lg">
+          <Icon name="shield" class="h-8 w-8 text-forest-green" />
+          <span class="flex-1 font-label text-label-lg text-deep-canopy">Safeguarding policy</span>
+          <Icon name="arrow" class="h-5 w-5 text-forest-green" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

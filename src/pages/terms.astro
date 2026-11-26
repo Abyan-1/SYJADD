@@ -1,0 +1,20 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { settings } from '../lib/site';
+---
+
+<LegalLayout title="Terms of use" description="Terms of use for the SYJADD website." path="/terms" updated="November 26, 2026">
+  <p>By using {Astro.site!.host} you agree to these terms.</p>
+  <h2>Content</h2>
+  <p>Text, photos and the SYJADD logo are © SYJADD unless stated otherwise. You may share our articles with a link back to the original page. Please do not reuse photos of people without our written permission.</p>
+  <h2>Donations</h2>
+  <p>Donations are voluntary and generally non-refundable. If you made a mistake, contact <a href={`mailto:${settings.organization.donationEmail}`}>{settings.organization.donationEmail}</a> within 14 days and we will do our best to help. Gifts directed to a program are used for that program; if it is fully funded, we use the gift where the need is greatest.</p>
+  <h2>Accuracy</h2>
+  <p>We work to keep information accurate and up to date but cannot guarantee it is complete at all times.</p>
+  <h2>Links</h2>
+  <p>We are not responsible for the content of external websites linked from this site.</p>
+  <h2>Emergencies</h2>
+  <p>This website is not an emergency service. For medical emergencies, contact the nearest health facility or local emergency services.</p>
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href={`mailto:${settings.organization.email}`}>{settings.organization.email}</a>.</p>
+</LegalLayout>

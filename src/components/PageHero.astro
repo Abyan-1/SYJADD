@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  eyebrow?: string;
+  crumbs?: { href: string; label: string }[];
+}
+const { title, intro, eyebrow, crumbs = [] } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-pebble bg-sage-mist">
+  <svg class="pointer-events-none absolute -right-10 -top-10 h-64 w-64 text-forest-green opacity-[0.07]" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+    <path d="M165 25C105 28 52 72 42 135c-3 18-1 33 5 40 8 5 24 2 42-6 58-26 96-84 76-144z"></path>
+  </svg>
+  <div class="container-page relative flex flex-col gap-md py-2xl md:py-3xl">
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-xs text-label-sm text-deep-canopy/80">
+            <li><a href="/" class="hover:underline">Home</a></li>
+            {crumbs.map((c) => (
+              <li class="flex items-center gap-xs">
+                <span aria-hidden="true">/</span>
+                <a href={c.href} class="hover:underline">{c.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="h1 max-w-3xl">{title}</h1>
+    {intro && <p class="max-w-2xl text-body-lg text-deep-canopy/90">{intro}</p>}
+    <slot />
+  </div>
+</section>

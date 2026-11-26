@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ImpactStats from '../components/ImpactStats.astro';
+import NewsCard from '../components/NewsCard.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
+import TogoMap from '../components/TogoMap.astro';
+import { settings, PROGRAM_STYLE } from '../lib/site';
+import { img } from '../lib/images';
+
+const programs = (await getCollection('programs'))
+  .filter((p) => p.data.key !== 'health')
+  .sort((a, b) => a.data.order - b.data.order);
+const news = (await getCollection('news', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const programIcon = { emergency: 'heart', water: 'drop', sanitation: 'leaf', health: 'health' } as const;
+
+const steps = [
+  { title: 'Assess', text: 'Listen to village leaders, test water sources and map urgent family needs together.' },
+  { title: 'Respond', text: 'Deliver safe drinking water, purification supplies and hygiene kits during emergencies.' },
+  { title: 'Build', text: 'Install boreholes, community taps and school sanitation blocks with local crews.' },
+  { title: 'Sustain', text: 'Train local water committees and technicians so every system keeps working.' },
+];
+
+const involve = [
+  { icon: 'heart', title: 'Donate', text: 'Every gift funds boreholes, emergency hygiene kits and local maintenance training.', href: '/donate', cta: 'Donate now', primary: true },
+  { icon: 'users', title: 'Volunteer', text: 'Join our community health educators, water engineers and relief coordinators.', href: '/get-involved/volunteer', cta: 'Apply to volunteer' },
+  { icon: 'handshake', title: 'Partner with us', text: 'Work with us as a company, NGO or institution to expand water and sanitation access.', href: '/get-involved/partner', cta: 'Start a partnership' },
+] as const;
+
+const story = settings.story;
+---
+
+<BaseLayout
+  title="Home"
+  description="SYJADD is a Togolese nonprofit delivering emergency relief, safe water and sanitation to communities across Togo. Donate, volunteer or partner with us."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-sandstone-cream">
+    <div class="relative flex min-h-[520px] items-end md:items-center lg:min-h-[620px]">
+      <img
+        src={img(settings.heroImage)}
+        alt="Community members collecting clean water together at a village well in Togo"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-sandstone-cream via-sandstone-cream/90 to-sandstone-cream/20 md:bg-gradient-to-r md:from-sandstone-cream md:via-sandstone-cream/90 md:to-sandstone-cream/20" aria-hidden="true"></div>
+      <svg class="pointer-events-none absolute bottom-0 left-0 h-12 w-full text-sage-mist opacity-60" preserveAspectRatio="none" viewBox="0 0 1440 48" fill="currentColor" aria-hidden="true">
+        <path d="M0 48h1440V18c-240 24-480-12-720 6C480 42 240 12 0 28v20z"></path>
+      </svg>
+      <div class="container-page relative z-10 py-3xl">
+        <div class="flex max-w-2xl flex-col gap-lg">
+          <h1 class="h1">Clean water. Healthy lives. Help when it matters most.</h1>
+          <p class="max-w-prose text-body-lg text-charcoal-bark">
+            SYJADD is a Togolese nonprofit delivering emergency relief, safe water and sanitation to communities across Togo.
+          </p>
+          <div class="flex flex-wrap items-center gap-md pt-sm">
+            <a href="/donate" class="btn-primary">Donate now</a>
+            <a href="/programs" class="btn-secondary">See our work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ImpactStats />
+
+  <!-- What we do -->
+  <section class="section relative overflow-hidden bg-sandstone-cream">
+    <svg class="pointer-events-none absolute -right-16 top-12 h-72 w-72 text-fresh-leaf opacity-10" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+      <path d="M165 25C105 28 52 72 42 135c-3 18-1 33 5 40 8 5 24 2 42-6 58-26 96-84 76-144z"></path>
+    </svg>
+    <div class="container-page relative flex flex-col gap-2xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">What we do</h2>
+        <p class="lead">Three connected programs, built with local leaders, to protect health and strengthen community resilience.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+        {
+          programs.map((p) => (
+            <article class="card card-hover relative flex h-full flex-col gap-md p-xl">
+              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', PROGRAM_STYLE[p.data.key].text]}>
+                <Icon name={programIcon[p.data.key]} />
+              </div>
+              <h3 class="h3">{p.data.title}</h3>
+              <p class="text-body-md text-stone-gray">{p.data.summary}</p>
+              <a href={`/programs/${p.id}`} class="link mt-auto inline-flex items-center gap-xs pt-sm after:absolute after:inset-0">
+                Learn more <span class="sr-only">about {p.data.title}</span>
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How our response works -->
+  <section class="section border-y border-pebble bg-linen">
+    <div class="container-page flex flex-col gap-2xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">How our response works</h2>
+        <p class="lead">Every project moves from urgent listening to long-term local stewardship.</p>
+      </div>
+      <ol class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="relative flex flex-col gap-md rounded-lg border border-pebble bg-sandstone-cream p-lg">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-green font-headline text-title-md tabular-nums text-on-forest-green" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="h3"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+              <p class="text-body-md text-stone-gray">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Where we work -->
+  <section class="section bg-sandstone-cream">
+    <div class="container-page grid grid-cols-1 items-center gap-2xl lg:grid-cols-12">
+      <div class="flex flex-col gap-lg lg:col-span-6">
+        <h2 class="h2">Where we work</h2>
+        <p class="text-body-lg">
+          From the dry northern plains of Savanes to coastal communities in Maritime, SYJADD works with local municipalities across all five regions of Togo.
+        </p>
+        <p class="text-body-md text-stone-gray">
+          Regional teams coordinate borehole maintenance, school hygiene clubs and rapid flood response, from Lomé to Dapaong.
+        </p>
+        <div>
+          <a href="/where-we-work" class="btn-secondary">
+            <Icon name="compass" class="h-5 w-5" /> Explore the project map
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-center lg:col-span-6">
+        <div class="card w-full max-w-md p-xl">
+          <TogoMap />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section aria-labelledby="story-title" class="section border-y border-pebble bg-sage-mist">
+    <h2 id="story-title" class="sr-only">A story from the field</h2>
+    <div class="container-page">
+      <figure class="card grid grid-cols-1 items-stretch overflow-hidden lg:grid-cols-12">
+        <div class="bg-pebble lg:col-span-6">
+          <img src={img(story.image)} alt={story.imageAlt} loading="lazy" decoding="async" class="h-72 w-full object-cover lg:h-full" />
+        </div>
+        <div class="flex flex-col justify-center gap-lg p-xl md:p-2xl lg:col-span-6">
+          <svg class="h-10 w-10 text-fresh-leaf" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M10 8C6.5 10.5 4 14.5 4 19c0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L10 8zm14 0c-3.5 2.5-6 6.5-6 11 0 3.3 2.5 5.5 5.5 5.5 2.7 0 4.5-2 4.5-4.5 0-2.4-1.8-4.2-4.2-4.2-.6 0-1.2.1-1.7.4.5-2.3 2-4.4 4.2-5.9L24 8z"></path>
+          </svg>
+          <blockquote class="font-headline text-headline-sm text-deep-canopy md:text-headline-md">“{story.quote}”</blockquote>
+          <figcaption class="flex flex-col gap-xs border-t border-pebble pt-md">
+            <span class="font-label text-label-lg text-deep-canopy">{story.name}</span>
+            <span class="text-body-md text-stone-gray">{story.role}</span>
+            {story.placeholder && <span class="text-label-sm text-stone-gray">Sample story. A real testimony will be shared with consent.</span>}
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section class="section bg-sandstone-cream">
+    <div class="container-page flex flex-col gap-2xl">
+      <div class="flex max-w-2xl flex-col gap-md">
+        <h2 class="h2">Get involved</h2>
+        <p class="lead">Stand with communities across Togo by funding clean water, sharing your skills or building a lasting partnership.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+        {
+          involve.map((c) => (
+            <article class="card flex h-full flex-col gap-md p-xl">
+              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full', 'primary' in c ? 'bg-terracotta-clay/10 text-terracotta-clay' : 'bg-sage-mist text-forest-green']}>
+                <Icon name={c.icon} />
+              </div>
+              <h3 class="h3">{c.title}</h3>
+              <p class="text-body-md text-stone-gray">{c.text}</p>
+              <div class="mt-auto pt-sm">
+                <a href={c.href} class={'primary' in c ? 'btn-primary' : 'btn-secondary'}>{c.cta}</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest news -->
+  <section class="section border-t border-pebble bg-linen">
+    <div class="container-page flex flex-col gap-2xl">
+      <div class="flex flex-wrap items-end justify-between gap-md">
+        <div class="flex max-w-2xl flex-col gap-md">
+          <h2 class="h2">Latest news</h2>
+          <p class="lead">Stories and field updates from our water, sanitation and emergency teams.</p>
+        </div>
+        <a href="/news" class="link inline-flex items-center gap-xs">All news <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+        {news.map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>

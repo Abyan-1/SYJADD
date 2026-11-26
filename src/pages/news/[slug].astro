@@ -1,0 +1,119 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { formatDate, NEWS_CATEGORY_STYLE } from '../../lib/site';
+import { img } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+interface Props {
+  post: CollectionEntry<'news'>;
+  all: CollectionEntry<'news'>[];
+}
+
+const { post, all } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const url = new URL(`/news/${post.id}`, Astro.site).toString();
+const enc = encodeURIComponent;
+const related = all
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const share = [
+  { name: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${enc(`${d.title} ${url}`)}` },
+  { name: 'facebook', label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
+  { name: 'x', label: 'X', href: `https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(d.title)}` },
+  { name: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
+] as const;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: d.title,
+  datePublished: d.date.toISOString(),
+  image: d.image ? [img(d.image)] : undefined,
+  publisher: { '@type': 'NGO', name: 'SYJADD', url: Astro.site!.toString() },
+};
+---
+
+<BaseLayout title={d.title} description={d.excerpt} image={d.image} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <article>
+    <header class="border-b border-pebble bg-sage-mist">
+      <div class="mx-auto flex max-w-article flex-col gap-md px-lg py-2xl md:px-0 md:py-3xl">
+        <a href="/news" class="link inline-flex items-center gap-xs self-start"><Icon name="arrow-left" class="h-4 w-4" /> All news</a>
+        <div class="flex flex-wrap items-center gap-md">
+          <span class:list={['chip', NEWS_CATEGORY_STYLE[d.category]]}>{d.category}</span>
+          <time datetime={d.date.toISOString().slice(0, 10)} class="text-label-sm text-deep-canopy/80">{formatDate(d.date)}</time>
+        </div>
+        <h1 class="font-display text-headline-lg-mobile text-deep-canopy md:text-headline-lg">{d.title}</h1>
+        <p class="text-body-lg text-deep-canopy/90">{d.excerpt}</p>
+      </div>
+    </header>
+
+    {
+      d.image && (
+        <div class="mx-auto -mb-lg max-w-4xl px-lg pt-2xl md:px-xl">
+          <img src={img(d.image)} alt={d.imageAlt} class="aspect-[16/9] w-full rounded-lg object-cover shadow-soft" fetchpriority="high" />
+        </div>
+      )
+    }
+
+    <div class="mx-auto max-w-article px-lg py-2xl md:px-0">
+      <div class="prose-syjadd"><Content /></div>
+
+      <aside class="mt-2xl flex flex-col gap-md border-t border-pebble pt-lg" aria-label="Share this article">
+        <p class="font-label text-label-lg text-deep-canopy">Share this story</p>
+        <div class="flex flex-wrap gap-sm">
+          {
+            share.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" class="flex h-11 w-11 items-center justify-center rounded-full border border-pebble bg-linen text-forest-green transition-colors hover:bg-forest-green hover:text-on-forest-green" aria-label={`Share on ${s.label}`}>
+                <Icon name={s.name} class="h-5 w-5" />
+              </a>
+            ))
+          }
+          <button type="button" id="copy-link" data-url={url} class="flex h-11 items-center gap-xs rounded-full border border-pebble bg-linen px-md font-label text-label-sm text-forest-green transition-colors hover:bg-forest-green hover:text-on-forest-green">
+            <Icon name="link" class="h-5 w-5" /> <span>Copy link</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section border-t border-pebble bg-linen">
+        <div class="container-page flex flex-col gap-xl">
+          <h2 class="h2">Related stories</h2>
+          <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+            {related.map((p) => <NewsCard post={p} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBanner />
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('copy-link');
+  btn?.addEventListener('click', async () => {
+    const label = btn.querySelector('span')!;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.url!);
+      label.textContent = 'Link copied';
+    } catch {
+      label.textContent = 'Copy failed';
+    }
+    setTimeout(() => (label.textContent = 'Copy link'), 2500);
+  });
+</script>

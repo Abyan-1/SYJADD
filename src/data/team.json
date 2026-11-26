@@ -1,0 +1,18 @@
+{
+  "_note": "Placeholder team. Replace names, roles and photos with real SYJADD staff and board (with consent).",
+  "members": [
+    { "name": "Name to confirm", "role": "Founder & Executive Director", "photo": "" },
+    { "name": "Name to confirm", "role": "Programs Coordinator", "photo": "" },
+    { "name": "Name to confirm", "role": "WASH Engineer", "photo": "" },
+    { "name": "Name to confirm", "role": "Community Health Lead", "photo": "" },
+    { "name": "Name to confirm", "role": "Finance & Administration", "photo": "" },
+    { "name": "Name to confirm", "role": "Board Chair", "photo": "" }
+  ],
+  "partners": [],
+  "timeline": [
+    { "year": "Year", "title": "SYJADD is founded in Lomé", "text": "Founding year and story to be confirmed by SYJADD." },
+    { "year": "Year", "title": "First water point", "text": "Milestone to be confirmed." },
+    { "year": "Year", "title": "First emergency response", "text": "Milestone to be confirmed." },
+    { "year": "Today", "title": "Working across Togo", "text": "Emergency relief, clean water, sanitation and community health in all five regions." }
+  ]
+}

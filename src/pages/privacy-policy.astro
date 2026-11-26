@@ -1,0 +1,37 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { settings } from '../lib/site';
+const email = settings.organization.email;
+---
+
+<LegalLayout title="Privacy policy" description="How SYJADD collects, uses and protects your personal data." path="/privacy-policy" updated="November 26, 2026">
+  <p>SYJADD ("we") respects your privacy. This policy explains what personal data we collect through {Astro.site!.host}, why, and how we protect it.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Contact form:</strong> name, email, topic and message.</li>
+    <li><strong>Volunteer applications:</strong> name, email, country, skills, availability and any notes you add.</li>
+    <li><strong>Partnership enquiries:</strong> organisation, contact name, email and message.</li>
+    <li><strong>Newsletter:</strong> your email address.</li>
+    <li><strong>Donation pledges</strong> (bank transfer or mobile money): name, email, amount, frequency and the program you chose.</li>
+  </ul>
+  <p>Card and PayPal donations are processed by our payment provider. SYJADD never receives or stores your card details.</p>
+
+  <h2>Why we use it</h2>
+  <p>Only to answer you, process your application or partnership request, match and acknowledge your donation, and send updates you asked for. We never sell or rent your data.</p>
+
+  <h2>Where it is stored</h2>
+  <p>Form submissions are stored in a secured database (Supabase) that only authorised SYJADD staff can access. The website is hosted by Vercel. Both providers apply industry-standard security.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We delete inactive volunteer applications and closed enquiries after 24 months. Newsletter data is kept until you unsubscribe.</p>
+
+  <h2>Analytics and cookies</h2>
+  <p>We use Vercel Web Analytics, which measures visits without cookies and without tracking you across sites. We do not use advertising cookies. Embedded maps (OpenStreetMap, Google Maps) may set their own cookies when you view them.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your data, or unsubscribe at any time, by writing to <a href={`mailto:${email}`}>{email}</a>.</p>
+
+  <h2>Contact</h2>
+  <p>SYJADD, {settings.organization.address}. Email: <a href={`mailto:${email}`}>{email}</a>.</p>
+</LegalLayout>

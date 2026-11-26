@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex>
+  <section class="section">
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-lg px-lg text-center">
+      <div class="flex h-16 w-16 items-center justify-center rounded-full bg-sage-mist text-lagoon-teal"><Icon name="drop" class="h-8 w-8" /></div>
+      <h1 class="h2">We couldn't find that page</h1>
+      <p class="text-body-lg text-stone-gray">It may have moved. Try one of these instead:</p>
+      <div class="flex flex-wrap justify-center gap-md">
+        <a href="/" class="btn-secondary">Home</a>
+        <a href="/programs" class="btn-secondary">Programs</a>
+        <a href="/donate" class="btn-primary">Donate</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
