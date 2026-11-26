@@ -3,14 +3,25 @@
   "framework": "astro",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.syjadd.com"
         }
       ],
-      "destination": "https://syjadd.com/:path*",
+      "destination": "https://syjadd.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.syjadd.com"
+        }
+      ],
+      "destination": "https://syjadd.com/:path+",
       "permanent": true
     }
   ],
