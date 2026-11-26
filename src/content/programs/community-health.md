@@ -18,11 +18,11 @@ approach:
     text: Referrals to the nearest health facility when someone is sick.
 activities:
   - Health awareness sessions in villages and schools
-  - Prevention of cholera, typhoid and diarrhoeal disease
+  - Prevention of cholera, typhoid and diarrheal disease
   - Referral support with local health facilities
 stats: []
 gallery: []
 donateLine: "$50 helps train a community health volunteer."
 ---
 
-Healthy communities start with knowledge. Our volunteers are neighbours, trusted voices who help families stay well.
+Healthy communities start with knowledge. Our volunteers are neighbors, trusted voices who help families stay well.

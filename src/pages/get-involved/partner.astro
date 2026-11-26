@@ -5,9 +5,10 @@ import PartnerForm from '../../components/PartnerForm.astro';
 import Icon from '../../components/Icon.astro';
 
 const types = [
-  { icon: 'home', title: 'Corporate', text: 'Fund a water point, match employee giving or share in-kind expertise.' },
-  { icon: 'users', title: 'NGO', text: 'Co-deliver WASH and emergency programs with a trusted local partner.' },
-  { icon: 'shield', title: 'Institutional', text: 'UN agencies, embassies and foundations: transparent reporting on every grant.' },
+  { icon: 'gift', title: 'Donors', text: 'Individuals and families who want to support hygiene and clean water work over the long term.' },
+  { icon: 'users', title: 'NGOs', text: 'Local and international NGOs: co-deliver hygiene workshops, WASH and emergency programs with a trusted local partner.' },
+  { icon: 'home', title: 'Companies', text: 'Fund a water point, match employee giving or share in-kind expertise.' },
+  { icon: 'shield', title: 'Institutions', text: 'UN agencies, embassies and foundations: transparent reporting on every grant.' },
 ] as const;
 ---
 
@@ -15,7 +16,7 @@ const types = [
   <PageHero
     eyebrow="Get involved"
     title="Partner with us"
-    intro="Together we can reach more villages, faster, with solutions communities own."
+    intro="Donors, NGOs and companies can join us on lasting water and sanitation projects in Togo."
     crumbs={[{ href: '/get-involved', label: 'Get Involved' }, { href: '/get-involved/partner', label: 'Partner' }]}
   />
   <section class="section">

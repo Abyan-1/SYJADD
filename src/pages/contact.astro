@@ -10,7 +10,7 @@ const org = settings.organization;
 const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(org.mapQuery)}&z=15&output=embed`;
 ---
 
-<BaseLayout title="Contact" description="Contact SYJADD in Lomé, Togo: address, email, phone and contact form for general, donation, volunteer, partnership and media enquiries.">
+<BaseLayout title="Contact" description="Contact SYJADD in Lomé, Togo: address, email, phone and contact form for general, donation, volunteer, partnership and media inquiries.">
   <PageHero eyebrow="Talk to us" title="Contact SYJADD" intro="We reply to every message within 3 working days." crumbs={[{ href: '/contact', label: 'Contact' }]} />
 
   <section class="section">
@@ -27,7 +27,11 @@ const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(org.mapQuery
             <div>
               <h2 class="font-label text-label-lg text-deep-canopy">Email</h2>
               <a href={`mailto:${org.email}`} class="link mt-xs block !font-body !font-normal">{org.email}</a>
-              <p class="mt-xs text-label-sm text-stone-gray">Donations: <a href={`mailto:${org.donationEmail}`} class="underline">{org.donationEmail}</a> · Volunteers: <a href={`mailto:${org.volunteerEmail}`} class="underline">{org.volunteerEmail}</a></p>
+              {
+                (org.donationEmail !== org.email || org.volunteerEmail !== org.email) && (
+                  <p class="mt-xs text-label-sm text-stone-gray">Donations: <a href={`mailto:${org.donationEmail}`} class="underline">{org.donationEmail}</a> · Volunteers: <a href={`mailto:${org.volunteerEmail}`} class="underline">{org.volunteerEmail}</a></p>
+                )
+              }
             </div>
           </li>
           {

@@ -6,17 +6,19 @@ import ImpactStats from '../components/ImpactStats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import TogoMap from '../components/TogoMap.astro';
-import { settings, PROGRAM_STYLE } from '../lib/site';
+import { settings } from '../lib/site';
 import { img } from '../lib/images';
 
-const programs = (await getCollection('programs'))
-  .filter((p) => p.data.key !== 'health')
-  .sort((a, b) => a.data.order - b.data.order);
 const news = (await getCollection('news', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-const programIcon = { emergency: 'heart', water: 'drop', sanitation: 'leaf', health: 'health' } as const;
+// "What we do" — SYJADD's current activities in Togo (water and sanitation).
+const activities = [
+  { icon: 'drop', color: 'text-lagoon-teal', title: 'Handwashing', text: 'Showing families and children when and how to wash hands with soap, one of the simplest ways to prevent disease.' },
+  { icon: 'shield', color: 'text-forest-green', title: 'Personal hygiene', text: 'Sharing practical habits for personal and household hygiene that keep everyone in the family healthy.' },
+  { icon: 'users', color: 'text-terracotta-clay', title: 'Community workshops', text: 'Hands-on workshops held in the community, where neighbors learn together and pass the knowledge on.' },
+] as const;
 
 const steps = [
   { title: 'Assess', text: 'Listen to village leaders, test water sources and map urgent family needs together.' },
@@ -26,9 +28,9 @@ const steps = [
 ];
 
 const involve = [
-  { icon: 'heart', title: 'Donate', text: 'Every gift funds boreholes, emergency hygiene kits and local maintenance training.', href: '/donate', cta: 'Donate now', primary: true },
+  { icon: 'heart', title: 'Donate', text: 'Your support goes to people in need: hygiene workshops, clean water and help in emergencies. SYJADD is a nonprofit, so no gift is kept as profit.', href: '/donate', cta: 'Donate now', primary: true },
   { icon: 'users', title: 'Volunteer', text: 'Join our community health educators, water engineers and relief coordinators.', href: '/get-involved/volunteer', cta: 'Apply to volunteer' },
-  { icon: 'handshake', title: 'Partner with us', text: 'Work with us as a company, NGO or institution to expand water and sanitation access.', href: '/get-involved/partner', cta: 'Start a partnership' },
+  { icon: 'handshake', title: 'Partner with us', text: 'Donors, NGOs and companies can join us on lasting water and sanitation projects.', href: '/get-involved/partner', cta: 'Start a partnership' },
 ] as const;
 
 const story = settings.story;
@@ -75,26 +77,34 @@ const story = settings.story;
       <path d="M165 25C105 28 52 72 42 135c-3 18-1 33 5 40 8 5 24 2 42-6 58-26 96-84 76-144z"></path>
     </svg>
     <div class="container-page relative flex flex-col gap-2xl">
-      <div class="flex max-w-2xl flex-col gap-md">
-        <h2 class="h2">What we do</h2>
-        <p class="lead">Three connected programs, built with local leaders, to protect health and strengthen community resilience.</p>
+      <div class="grid grid-cols-1 gap-xl lg:grid-cols-12 lg:items-end">
+        <div class="flex flex-col gap-md lg:col-span-7">
+          <p class="eyebrow flex items-center gap-xs"><Icon name="pin" class="h-4 w-4" /> Togo</p>
+          <h2 class="h2">What we do</h2>
+          <h3 class="flex items-center gap-sm font-headline text-headline-sm text-lagoon-teal md:text-headline-md">
+            <Icon name="drop" class="h-7 w-7" /> Water and sanitation
+          </h3>
+        </div>
+        <p class="text-body-lg lg:col-span-5">
+          SYJADD runs activities that raise awareness of good hygiene practice, notably handwashing and personal hygiene, through community workshops.
+        </p>
       </div>
       <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
         {
-          programs.map((p) => (
-            <article class="card card-hover relative flex h-full flex-col gap-md p-xl">
-              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', PROGRAM_STYLE[p.data.key].text]}>
-                <Icon name={programIcon[p.data.key]} />
+          activities.map((a) => (
+            <article class="card flex h-full flex-col gap-md p-xl">
+              <div class:list={['flex h-12 w-12 items-center justify-center rounded-full bg-sage-mist', a.color]}>
+                <Icon name={a.icon} />
               </div>
-              <h3 class="h3">{p.data.title}</h3>
-              <p class="text-body-md text-stone-gray">{p.data.summary}</p>
-              <a href={`/programs/${p.id}`} class="link mt-auto inline-flex items-center gap-xs pt-sm after:absolute after:inset-0">
-                Learn more <span class="sr-only">about {p.data.title}</span>
-                <Icon name="arrow" class="h-4 w-4" />
-              </a>
+              <h4 class="h3">{a.title}</h4>
+              <p class="text-body-md text-stone-gray">{a.text}</p>
             </article>
           ))
         }
+      </div>
+      <div class="flex flex-wrap gap-md">
+        <a href="/programs/sanitation-hygiene" class="btn-secondary">Learn more about water and sanitation <Icon name="arrow" class="h-4 w-4" /></a>
+        <a href="/programs" class="link inline-flex items-center gap-xs self-center">See all programs <Icon name="arrow" class="h-4 w-4" /></a>
       </div>
     </div>
   </section>

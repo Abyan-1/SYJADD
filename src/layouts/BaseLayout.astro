@@ -30,6 +30,9 @@ const jsonLd = {
   url: site.toString(),
   email: org.email,
   ...(org.phone ? { telephone: org.phone } : {}),
+  ...(org.registrationNumber
+    ? { identifier: { '@type': 'PropertyValue', propertyID: 'NGO registration number (Togo)', value: org.registrationNumber } }
+    : {}),
   description: org.mission,
   logo: new URL('/favicon.svg', site).toString(),
   address: {

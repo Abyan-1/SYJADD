@@ -51,7 +51,7 @@ The PRD (`PRD — Website SYJADD (syjadd.org).pdf`) is kept as the original refe
 | Area | PRD | Now |
 | --- | --- | --- |
 | Domain | `syjadd.org` at Spaceship | **`syhadd.com` bought at Hostinger** |
-| Email | Spacemail | Not set up yet. Optional: Hostinger Email for `@syhadd.com` |
+| Email | Spacemail | **`syjadd@gmail.com`** (set in `src/data/settings.json`) |
 | DNS | Moved to Cloudflare | **Stays at Hostinger**. Only 2 records are added for Vercel; Vercel nameservers are **not** used |
 | Hosting | Cloudflare Pages | **Vercel** (auto-deploy from GitHub, automatic HTTPS) |
 | Forms | Formspree + Turnstile | **Own API routes on Vercel** + honeypot and timing spam checks |
@@ -269,9 +269,10 @@ If a secret was ever pushed: **rotate it immediately** (Supabase → API → res
 
 Placeholders are clearly labelled on the site. Fill these in via `/admin` or `src/data/*.json`:
 
-- [ ] Full name of SYJADD (if an acronym), year founded, registration number in Togo
+- [ ] Full name of SYJADD (if an acronym), year founded
+- [x] Registration number in Togo: `2022/19106`
 - [ ] Phone / WhatsApp, social media links
-- [ ] Email mailboxes `info@`, `donate@`, `volunteer@syhadd.com` (e.g. Hostinger Email)
+- [x] Contact email: `syjadd@gmail.com`
 - [ ] **Verified impact numbers**, then set `impact.verified` to `true`
 - [ ] Real field photos with consent (replace `placeholder:*`), hero photo, real story/testimony
 - [ ] Team, board, partners and timeline (`src/data/team.json`)

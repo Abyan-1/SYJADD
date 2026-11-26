@@ -2,7 +2,7 @@
 title: Sanitation & Hygiene
 key: sanitation
 order: 3
-summary: Dignified school and community latrines, handwashing stations and community-led hygiene education.
+summary: Community workshops that raise awareness of good hygiene practice, notably handwashing and personal hygiene, plus safe sanitation for schools and villages.
 image: placeholder:handwashing
 imageAlt: Primary school students washing hands with soap at an outdoor handwashing station
 keyStat:
@@ -15,8 +15,10 @@ approach:
   - title: Install handwashing
     text: Simple, durable handwashing stations where they are needed most.
   - title: Teach and lead
-    text: Student hygiene clubs and community champions lead behaviour change.
+    text: Student hygiene clubs and community champions lead behavior change.
 activities:
+  - Community workshops on good hygiene practice
+  - Handwashing and personal hygiene awareness
   - School and community latrines
   - Handwashing stations and soap supply
   - Menstrual hygiene education and supplies

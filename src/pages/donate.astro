@@ -33,7 +33,17 @@ const methods = [
       <div class="flex flex-col gap-lg lg:col-span-6">
         <nav aria-label="Breadcrumb" class="text-label-sm text-stone-gray"><a href="/" class="hover:underline">Home</a> / <span aria-current="page">Donate</span></nav>
         <h1 class="h1">Your gift brings clean water and care to families in Togo</h1>
-        <p class="text-body-lg text-stone-gray">Every donation goes to work in the field: boreholes, hygiene kits and emergency response delivered by local teams.</p>
+        <p class="text-body-lg text-stone-gray">Every donation goes to work in the field: hygiene workshops, clean water and emergency help delivered by local teams.</p>
+        <aside class="flex gap-md rounded-lg border-l-4 border-forest-green bg-sage-mist p-lg" aria-labelledby="nonprofit-note">
+          <Icon name="heart" class="mt-0.5 h-6 w-6 shrink-0 text-forest-green" />
+          <div class="flex flex-col gap-xs">
+            <h2 id="nonprofit-note" class="font-label text-title-md text-deep-canopy">Your gift helps people in need</h2>
+            <p class="text-body-md text-deep-canopy">
+              Donations are used to help families and communities in need, not to make profit for the organization. SYJADD is a nonprofit: there are no owners or shareholders, and we report openly on how every gift is used.
+            </p>
+            {settings.organization.registrationNumber && <p class="text-label-sm font-semibold text-deep-canopy">Registered NGO in Togo, no. {settings.organization.registrationNumber}</p>}
+          </div>
+        </aside>
         <img src={img('placeholder:well')} alt="Community members collecting clean water at a village well" class="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
         <ul class="flex flex-col gap-md" aria-label="What your gift can do">
           {
@@ -189,7 +199,7 @@ const methods = [
             <li class="flex items-center gap-xs"><Icon name="file" class="h-4 w-4 text-forest-green" /> Receipt by email</li>
           </ul>
           <p class="text-label-sm text-stone-gray">
-            We publish how funds are used in our <a href="/about#transparency" class="underline underline-offset-4">annual reports</a>.
+            SYJADD is a nonprofit: your gift helps people in need, not the organization's profit. We publish how funds are used in our <a href="/about#transparency" class="underline underline-offset-4">annual reports</a>.
           </p>
         </div>
       </div>

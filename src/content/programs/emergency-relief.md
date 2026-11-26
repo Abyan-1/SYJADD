@@ -19,8 +19,8 @@ approach:
 activities:
   - Emergency drinking water distribution and water trucking
   - Hygiene kits with soap, buckets, purification tablets and menstrual supplies
-  - Basic health services and referrals with local health centres
-  - Cholera and diarrhoea prevention campaigns after floods
+  - Basic health services and referrals with local health centers
+  - Cholera and diarrhea prevention campaigns after floods
 stats:
   - value: "46"
     label: Emergency responses

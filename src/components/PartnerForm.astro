@@ -5,8 +5,8 @@ import FormFooter from './FormFooter.astro';
 ---
 
 <form data-form action="/api/partner" method="post" class="card relative flex flex-col gap-md p-lg md:p-xl" novalidate>
-  <h3 class="h3">Partnership enquiry</h3>
-  <Field name="organization" label="Organisation" required autocomplete="organization" maxlength={160} />
+  <h3 class="h3">Partnership inquiry</h3>
+  <Field name="organization" label="Organization" required autocomplete="organization" maxlength={160} />
   <div class="grid grid-cols-1 gap-md sm:grid-cols-2">
     <Field name="contact_name" label="Your name" required autocomplete="name" maxlength={120} />
     <Field name="email" label="Work email" type="email" required autocomplete="email" maxlength={200} />
@@ -17,12 +17,12 @@ import FormFooter from './FormFooter.astro';
     type="select"
     required
     options={[
-      { value: 'corporate', label: 'Corporate' },
       { value: 'ngo', label: 'NGO / civil society' },
-      { value: 'institutional', label: 'Institutional (UN, embassy, government, foundation)' },
-      { value: 'other', label: 'Other' },
+      { value: 'corporate', label: 'Company' },
+      { value: 'institutional', label: 'Institution (UN, embassy, government, foundation)' },
+      { value: 'other', label: 'Donor or other' },
     ]}
   />
   <Field name="message" label="How would you like to work together?" type="textarea" rows={4} maxlength={3000} />
-  <FormFooter submitLabel="Send enquiry" />
+  <FormFooter submitLabel="Send inquiry" />
 </form>

@@ -9,7 +9,7 @@ imageAlt: Volunteers loading water containers and hygiene kits for flood relief 
 
 *Sample article from the design mock-up. Replace it with a real SYJADD update.*
 
-Heavy rains flooded neighbourhoods in the Maritime region. Within 48 hours, SYJADD volunteers were distributing safe drinking water, purification tablets and hygiene kits.
+Heavy rains flooded neighborhoods in the Maritime region. Within 48 hours, SYJADD volunteers were distributing safe drinking water, purification tablets and hygiene kits.
 
 ## How you can help
 
