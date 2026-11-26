@@ -43,7 +43,7 @@ export function enhanceForms() {
           showErrors(form, data.errors);
           showStatus(status, 'Please check the highlighted fields.', 'error');
         } else {
-          showStatus(status, data.message ?? 'Something went wrong. Please try again.', 'error');
+          showStatus(status, data.message ?? `Something went wrong (error ${res.status}). Please try again.`, 'error');
         }
       } catch {
         showStatus(status, 'We could not reach the server. Check your connection and try again.', 'error');

@@ -20,4 +20,9 @@ export default defineConfig({
     sitemap({ filter: (page) => !page.includes('/admin') }),
   ],
   build: { format: 'directory' },
+  // Astro's built-in origin check compares the browser's Origin with the URL
+  // the function sees, which differs on Vercel (deployment URL vs. alias) and
+  // rejected every form with 403. src/lib/forms.ts does its own check instead,
+  // against the Host the browser actually requested.
+  security: { checkOrigin: false },
 });

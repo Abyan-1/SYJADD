@@ -13,7 +13,32 @@ export class FormError extends Error {
   }
 }
 
+export class OriginError extends Error {}
+
+/**
+ * Blocks cross-site form posts: a browser always sends Origin on POST, and it
+ * must match the host the browser asked for (x-forwarded-host on Vercel).
+ * Requests without Origin (non-browser clients) still face validation and
+ * the spam traps.
+ */
+function assertSameOrigin(request: Request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return;
+  let originHost: string;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    throw new OriginError('Bad origin');
+  }
+  const hosts = [request.headers.get('x-forwarded-host'), request.headers.get('host'), new URL(request.url).host]
+    .flatMap((h) => (h ?? '').split(','))
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  if (!hosts.includes(originHost.toLowerCase())) throw new OriginError(`Origin ${originHost} not allowed`);
+}
+
 export async function readForm(request: Request): Promise<Record<string, string>> {
+  assertSameOrigin(request);
   const ct = request.headers.get('content-type') ?? '';
   if (ct.includes('application/json')) {
     const body = (await request.json()) as Record<string, unknown>;
@@ -79,6 +104,10 @@ export function fail(request: Request, err: unknown) {
     const url = new URL('/thank-you', request.url);
     url.searchParams.set('error', Object.values(err.fields)[0] ?? 'Please check the form.');
     return Response.redirect(url, 303);
+  }
+  if (err instanceof OriginError) {
+    console.warn('[form] blocked:', err.message);
+    return Response.json({ ok: false, message: 'This form can only be sent from the SYJADD website.' }, { status: 403 });
   }
   console.error('[form]', err);
   const message = `Something went wrong on our side. Please try again, or email ${settings.organization.email}.`;
