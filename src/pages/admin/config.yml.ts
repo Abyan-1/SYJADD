@@ -128,6 +128,8 @@ collections:
             widget: object
             fields:
               - { label: Currency, name: currency, widget: string }
+              - { label: Donate page photo, name: image, widget: image, required: false }
+              - { label: Donate page photo description, name: imageAlt, widget: string, required: false }
               - { label: Amount buttons, name: amounts, widget: list, field: { label: Amount, name: amount, widget: number } }
               - label: Impact per amount
                 name: impactExamples
@@ -156,6 +158,7 @@ collections:
               - { label: Photo description, name: imageAlt, widget: string }
               - { label: Sample story (not real yet), name: placeholder, widget: boolean }
           - { label: Hero photo, name: heroImage, widget: image }
+          - { label: Hero photo description, name: heroImageAlt, widget: string, required: false }
           - label: Reports (PDF)
             name: reports
             widget: list

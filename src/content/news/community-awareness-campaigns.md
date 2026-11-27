@@ -4,7 +4,7 @@ date: 2026-11-27
 category: Health
 excerpt: SYJADD runs community campaigns to raise awareness of good hygiene, sanitation and sustainable development.
 image: /images/stock/hygiene-club.webp
-imageAlt: Children raise their hands during a hygiene club session outdoors (illustrative photo)
+imageAlt: Children raise their hands during a hygiene club session outdoors
 ---
 
 SYJADD runs community awareness campaigns on hygiene, sanitation and sustainable development.

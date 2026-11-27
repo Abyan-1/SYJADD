@@ -4,7 +4,7 @@ key: civic
 order: 3
 summary: Bringing young people together to learn, lead and take action for their communities.
 image: /images/stock/togo-youth-computer-club.webp
-imageAlt: Young people gathered in a computer club room in Dapaong, Togo (illustrative photo)
+imageAlt: Young people gathered in a computer club room in Dapaong, Togo
 challenge: Young people are a large part of Togo's population and a powerful force for change, but many lack opportunities to develop skills and take part in community life.
 approach:
   - title: Bring young people together

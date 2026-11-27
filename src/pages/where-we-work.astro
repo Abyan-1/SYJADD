@@ -48,7 +48,7 @@ const textColor = (k: ProgramKey) => (k === 'education' ? '#1F4A37' : PROGRAM_ST
           </ul>
         </div>
 
-        <ul id="project-list" class="flex max-h-[560px] flex-col gap-sm overflow-y-auto pr-xs lg:col-span-2" aria-label="Activities">
+        <ul id="project-list" class="flex flex-col gap-sm lg:col-span-2 lg:max-h-[560px] lg:overflow-y-auto lg:pr-xs" aria-label="Activities">
           {
             projects.map((p) => (
               <li data-project={p.id} data-program={p.program}>

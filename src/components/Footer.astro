@@ -19,8 +19,8 @@ const programs = [
 
 <footer class="bg-deep-canopy pb-24 pt-3xl text-on-deep-canopy lg:pb-3xl">
   <div class="container-page flex flex-col gap-2xl">
-    <div class="grid grid-cols-1 gap-xl md:grid-cols-12">
-      <div class="flex flex-col gap-md md:col-span-4">
+    <div class="grid grid-cols-1 gap-xl sm:grid-cols-2 lg:grid-cols-12">
+      <div class="flex flex-col gap-md sm:col-span-2 lg:col-span-4">
         <Logo variant="dark" />
         <p class="max-w-sm text-body-md text-on-deep-canopy/85">{org.mission}</p>
         {
@@ -42,21 +42,21 @@ const programs = [
         }
       </div>
 
-      <div class="flex flex-col gap-md md:col-span-2">
+      <div class="flex flex-col gap-md lg:col-span-2">
         <h2 class="font-label text-label-lg">Explore</h2>
         <ul class="flex flex-col gap-sm text-body-md">
           {NAV.map((item) => <li><a href={item.href} class="text-on-deep-canopy/85 hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
         </ul>
       </div>
 
-      <div class="flex flex-col gap-md md:col-span-3">
+      <div class="flex flex-col gap-md lg:col-span-3">
         <h2 class="font-label text-label-lg">Programs</h2>
         <ul class="flex flex-col gap-sm text-body-md">
           {programs.map((item) => <li><a href={item.href} class="text-on-deep-canopy/85 hover:text-on-deep-canopy hover:underline">{item.label}</a></li>)}
         </ul>
       </div>
 
-      <div class="flex flex-col gap-md md:col-span-3">
+      <div class="flex flex-col gap-md sm:col-span-2 lg:col-span-3">
         <h2 class="font-label text-label-lg">Contact</h2>
         <address class="flex flex-col gap-sm text-body-md not-italic text-on-deep-canopy/85">
           <span class="flex gap-sm"><Icon name="pin" class="mt-1 h-5 w-5 shrink-0" />{org.address}</span>
@@ -67,7 +67,7 @@ const programs = [
       </div>
     </div>
 
-    <div class="flex flex-col gap-md border-t border-on-deep-canopy/20 pt-lg text-label-sm text-on-deep-canopy/80 md:flex-row md:items-center md:justify-between">
+    <div class="flex flex-col gap-md border-t border-on-deep-canopy/20 pt-lg text-label-sm text-on-deep-canopy/80 lg:flex-row lg:items-center lg:justify-between">
       <p>
         © {year} SYJADD. All rights reserved.
         {org.registrationNumber && <span class="block md:inline md:before:mx-sm md:before:content-['·']">Registry ID: {org.registrationNumber}</span>}

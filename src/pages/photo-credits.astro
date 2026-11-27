@@ -1,38 +1,61 @@
 ---
+// Lists credits only for photos that are actually used on the site, so
+// replacing an image (in content or settings.json) removes its credit here
+// automatically. Credits data: src/data/photo-credits.json.
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import credits from '../data/photo-credits.json';
+import { settings } from '../lib/site';
 
-type Credit = { author: string; license: string; licenseUrl: string; source: string; title: string; usedFor: string };
-const list = Object.entries(credits as Record<string, Credit>);
+type Credit = { author: string; license: string; licenseUrl: string; source: string; title: string };
+
+const programs = await getCollection('programs');
+const news = await getCollection('news', (p) => !p.data.draft);
+const used = new Set<string>(
+  [
+    settings.heroImage,
+    settings.donation.image,
+    settings.story.placeholder ? undefined : settings.story.image,
+    ...programs.flatMap((p) => [p.data.image, ...p.data.gallery.map((g) => g.src)]),
+    ...news.map((n) => n.data.image),
+  ].filter((x): x is string => Boolean(x)),
+);
+const list = Object.entries(credits as Record<string, Credit>).filter(([src]) => used.has(src));
 ---
 
-<BaseLayout title="Photo credits" description="Credits and licenses for the illustrative photos used on the SYJADD website.">
+<BaseLayout title="Photo credits" description="Credits and licenses for photos by other photographers used on the SYJADD website.">
   <PageHero title="Photo credits" crumbs={[{ href: '/photo-credits', label: 'Photo credits' }]} />
   <section class="section">
     <div class="container-page flex flex-col gap-xl">
-      <p class="max-w-article text-body-lg">
-        Some photos on this website are illustrative images shared by other photographers under open licenses. They do not show SYJADD activities. They will be replaced with
-        SYJADD's own photos, taken with consent.
-      </p>
       {
         list.length === 0 ? (
-          <p class="lead">No illustrative photos are in use.</p>
+          <p class="lead">All photos on this website belong to SYJADD.</p>
         ) : (
-          <ul class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3">
-            {list.map(([src, c]) => (
-              <li class="card overflow-hidden">
-                <img src={src} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover" />
-                <div class="flex flex-col gap-xs p-md text-body-md">
-                  <p class="font-label text-label-lg text-deep-canopy">{c.usedFor}</p>
-                  <p class="text-stone-gray">
-                    "{c.title}" by {c.author}, <a href={c.licenseUrl} class="link !font-body !font-normal" rel="noopener license">{c.license}</a>.
-                  </p>
-                  <a href={c.source} class="link" rel="noopener">View original on Wikimedia Commons</a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            <p class="max-w-article text-body-lg">
+              Some photos on this website were taken by other photographers and are shared under open licenses. They do not show SYJADD activities.
+            </p>
+            <ul class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3">
+              {list.map(([src, c]) => (
+                <li class="card overflow-hidden">
+                  <img src={src} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+                  <div class="flex flex-col gap-xs p-md text-body-md">
+                    <p class="text-charcoal-bark">
+                      "{c.title}" by {c.author}, licensed under{' '}
+                      <a href={c.licenseUrl} class="text-forest-green underline underline-offset-4" rel="noopener license">
+                        {c.license}
+                      </a>
+                      .
+                    </p>
+                    <a href={c.source} class="link" rel="noopener">
+                      View original
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )
       }
     </div>

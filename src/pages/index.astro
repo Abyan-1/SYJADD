@@ -6,7 +6,6 @@ import ImpactStats from '../components/ImpactStats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import TogoMap from '../components/TogoMap.astro';
-import PhotoCredit from '../components/PhotoCredit.astro';
 import { settings, PROGRAM_STYLE } from '../lib/site';
 import { img } from '../lib/images';
 
@@ -58,21 +57,20 @@ const org = settings.organization;
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-sandstone-cream">
-    <div class="relative flex min-h-[520px] items-end md:items-center lg:min-h-[600px]">
+    <div class="relative flex flex-col lg:min-h-[600px] lg:flex-row lg:items-center">
       <img
         src={img(settings.heroImage)}
-        alt=""
-        class="absolute inset-0 h-full w-full object-cover object-center"
+        alt={settings.heroImageAlt ?? ''}
+        class="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/9] md:aspect-[21/9] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
         fetchpriority="high"
         decoding="async"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-sandstone-cream via-sandstone-cream/90 to-sandstone-cream/20 md:bg-gradient-to-r md:from-sandstone-cream md:via-sandstone-cream/90 md:to-sandstone-cream/20" aria-hidden="true"></div>
-      <PhotoCredit src={settings.heroImage} variant="overlay" class="!bottom-14" />
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-sandstone-cream via-sandstone-cream/90 to-sandstone-cream/10 lg:block" aria-hidden="true"></div>
       <svg class="pointer-events-none absolute bottom-0 left-0 h-12 w-full text-sage-mist opacity-60" preserveAspectRatio="none" viewBox="0 0 1440 48" fill="currentColor" aria-hidden="true">
         <path d="M0 48h1440V18c-240 24-480-12-720 6C480 42 240 12 0 28v20z"></path>
       </svg>
-      <div class="container-page relative z-10 py-3xl">
-        <div class="flex max-w-2xl flex-col gap-lg">
+      <div class="container-page relative z-10 pb-3xl pt-xl lg:py-3xl">
+        <div class="flex max-w-2xl flex-col gap-md lg:gap-lg">
           <p class="eyebrow">{org.fullName}</p>
           <h1 class="h1">Empowering young people for healthier, sustainable communities.</h1>
           <p class="max-w-prose text-body-lg text-charcoal-bark">
@@ -228,7 +226,7 @@ const org = settings.organization;
         <h2 class="h2">Get involved</h2>
         <p class="lead">Stand with young people and communities in Togo by giving, volunteering or building a lasting partnership.</p>
       </div>
-      <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-lg lg:grid-cols-3">
         {
           involve.map((c) => (
             <article class="card flex h-full flex-col gap-md p-xl">
@@ -259,7 +257,7 @@ const org = settings.organization;
             </div>
             <a href="/news" class="link inline-flex items-center gap-xs">All news <Icon name="arrow" class="h-4 w-4" /></a>
           </div>
-          <div class:list={['grid grid-cols-1 gap-lg', news.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
+          <div class:list={['grid grid-cols-1 gap-lg', news.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2']}>
             {news.map((post) => <NewsCard post={post} />)}
           </div>
         </div>

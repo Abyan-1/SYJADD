@@ -67,7 +67,9 @@
         "provider": "Flooz / Moov Money",
         "number": ""
       }
-    ]
+    ],
+    "image": "/images/stock/togo-classroom-hand-raised.webp",
+    "imageAlt": "A pupil raises her hand in front of the blackboard in a Togolese classroom"
   },
   "story": {
     "quote": "",
@@ -83,5 +85,6 @@
       "title": "Annual report 2025",
       "url": ""
     }
-  ]
+  ],
+  "heroImageAlt": "Pupils standing at their desks in a primary school classroom in Togo"
 }

@@ -4,7 +4,7 @@ key: health
 order: 2
 summary: Community awareness campaigns on hygiene and sanitation, including handwashing and personal hygiene.
 image: /images/stock/hygiene-club.webp
-imageAlt: Children raise their hands during a hygiene club session outdoors (illustrative photo)
+imageAlt: Children raise their hands during a hygiene club session outdoors
 challenge: Many common illnesses spread through poor hygiene and sanitation. Simple habits such as handwashing with soap can protect whole families, but information does not always reach rural communities.
 approach:
   - title: Raise awareness

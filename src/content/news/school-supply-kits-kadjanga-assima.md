@@ -4,7 +4,7 @@ date: 2026-11-27
 category: Education
 excerpt: SYJADD distributed school supply kits to hundreds of students in rural villages, including Kadjanga and Assima.
 image: /images/stock/togo-classroom-welcome.webp
-imageAlt: Pupils standing at their desks in a primary school classroom in Togo (illustrative photo)
+imageAlt: Pupils standing at their desks in a primary school classroom in Togo
 featured: true
 ---
 

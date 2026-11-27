@@ -2,7 +2,6 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import PhotoCredit from '../../components/PhotoCredit.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import { formatDate, NEWS_CATEGORY_STYLE } from '../../lib/site';
@@ -64,7 +63,6 @@ const articleLd = {
       d.image && (
         <div class="mx-auto -mb-lg max-w-4xl px-lg pt-2xl md:px-xl">
           <img src={img(d.image)} alt={d.imageAlt} class="aspect-[16/9] w-full rounded-lg object-cover shadow-soft" fetchpriority="high" />
-          <PhotoCredit src={d.image} />
         </div>
       )
     }
@@ -95,7 +93,7 @@ const articleLd = {
       <section class="section border-t border-pebble bg-linen">
         <div class="container-page flex flex-col gap-xl">
           <h2 class="h2">Related stories</h2>
-          <div class="grid grid-cols-1 gap-lg md:grid-cols-3">
+          <div class="grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => <NewsCard post={p} />)}
           </div>
         </div>

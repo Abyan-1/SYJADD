@@ -23,7 +23,7 @@ const tabs = [
 
   <section class="section">
     <div class="container-page flex flex-col gap-xl">
-      <div role="tablist" aria-label="Ways to get involved" class="flex gap-xs overflow-x-auto rounded-full border border-pebble bg-linen p-xs sm:self-start">
+      <div role="tablist" aria-label="Ways to get involved" class="grid grid-cols-1 gap-xs rounded-lg border border-pebble bg-linen p-xs sm:inline-flex sm:self-start sm:rounded-full">
         {
           tabs.map((t, i) => (
             <button
@@ -34,7 +34,7 @@ const tabs = [
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-gtab={t.key}
-              class="flex min-h-[44px] shrink-0 items-center gap-sm rounded-full px-lg font-label text-label-lg text-forest-green transition-colors aria-selected:bg-forest-green aria-selected:text-on-forest-green"
+              class="flex min-h-[44px] shrink-0 items-center justify-center gap-sm rounded-full px-lg font-label text-label-lg text-forest-green transition-colors aria-selected:bg-forest-green aria-selected:text-on-forest-green"
             >
               <Icon name={t.icon} class="h-5 w-5" />{t.label}
             </button>
